@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Tabletop Christmas Tree",
+    "description": "Make a small felt tree with a warm, handmade look for a desk or shelf.",
+    "category": "Seasonal favourite",
+    "difficulty": "Easy",
+    "time": "About 45 minutes",
+    "imagePosition": "top-left",
+    "materials": [{ "productId": 1, "quantity": 1 }, { "productId": 2, "quantity": 1 }, { "productId": 3, "quantity": 1 }]
+  },
+  {
+    "id": 2,
+    "title": "Layered Greeting Card",
+    "description": "Create a keepsake card with layered paper shapes, a ribbon and a personal note.",
+    "category": "Thoughtful gift",
+    "difficulty": "Easy",
+    "time": "About 30 minutes",
+    "imagePosition": "top-right",
+    "materials": [{ "productId": 4, "quantity": 1 }, { "productId": 5, "quantity": 1 }]
+  },
+  {
+    "id": 3,
+    "title": "Beaded Keychain",
+    "description": "Choose your colours and make a cheerful accessory to carry every day.",
+    "category": "Quick project",
+    "difficulty": "Easy",
+    "time": "About 25 minutes",
+    "imagePosition": "bottom-left",
+    "materials": [{ "productId": 6, "quantity": 1 }, { "productId": 7, "quantity": 1 }]
+  },
+  {
+    "id": 4,
+    "title": "Felt Flower Bouquet",
+    "description": "Arrange colourful felt blooms into a small bouquet that never wilts.",
+    "category": "Made to keep",
+    "difficulty": "Beginner friendly",
+    "time": "About 60 minutes",
+    "imagePosition": "bottom-right",
+    "materials": [{ "productId": 8, "quantity": 1 }, { "productId": 9, "quantity": 1 }]
+  }
+]

@@ -1,0 +1,80 @@
+import { useState } from 'react'
+import axios from 'axios'
+import { Link } from 'wouter'
+import ProductCard from '../components/ProductCard.jsx'
+import { useCart } from '../state/CartStore.jsx'
+import { useFlashMessage } from '../state/FlashMessageStore.jsx'
+
+export default function PlannerPage() {
+  const [craftRequest, setCraftRequest] = useState('')
+  const [recommendation, setRecommendation] = useState(null)
+  const [selectedProductIds, setSelectedProductIds] = useState([])
+  const [isLoading, setIsLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const { addToCart } = useCart()
+  const { showMessage } = useFlashMessage()
+
+  const handleSubmit = async event => {
+    event.preventDefault()
+    setIsLoading(true)
+    setErrorMessage('')
+    setRecommendation(null)
+    try {
+      const response = await axios.post('/api/agent/recommend', { request: craftRequest })
+      setRecommendation(response.data)
+      setSelectedProductIds(response.data.materials.map(item => item.id))
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || 'The AI planner could not respond. Check that the server is running and your API key is set.')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const toggleProduct = productId => {
+    setSelectedProductIds(currentIds => currentIds.includes(productId)
+      ? currentIds.filter(id => id !== productId)
+      : [...currentIds, productId])
+  }
+
+  const addSelectedMaterials = () => {
+    const selected = recommendation.materials.filter(item => selectedProductIds.includes(item.id))
+    selected.forEach(item => addToCart(item, item.quantity))
+    if (selected.length) showMessage('AI-selected materials added to your cart.')
+  }
+
+  return <div className="container content-page">
+    <p className="eyebrow">AI CRAFT PLANNER</p>
+    <div className="planner-layout">
+      <section className="planner-intro">
+        <h1>What would you<br /><em>like to make?</em></h1>
+        <p>Describe your idea. The AI agent will look through our craft catalogue and suggest a project plan and materials.</p>
+        <Link href="/" className="text-link">Browse trending ideas instead →</Link>
+      </section>
+      <section className="planner-form-card">
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="craftRequest" className="form-label">Tell us your idea</label>
+          <textarea id="craftRequest" className="form-control" rows="4" maxLength="500" required value={craftRequest} onChange={event => setCraftRequest(event.target.value)} placeholder="For example: I want to make a small Christmas tree for my desk…" />
+          <div className="form-hint">Use a few details such as who it is for, colours, or how much time you have.</div>
+          <button className="btn btn-dark rounded-pill px-4 mt-3" type="submit" disabled={isLoading || !craftRequest.trim()}>{isLoading ? 'Planning your craft…' : 'Ask the AI craft planner'}</button>
+        </form>
+        {errorMessage && <div className="alert alert-warning mt-4 mb-0" role="alert">{errorMessage}</div>}
+      </section>
+    </div>
+
+    {recommendation && <section className="recommendation-panel mt-5">
+      <p className="eyebrow">YOUR AI-GUIDED PLAN</p>
+      <h2>{recommendation.title}</h2>
+      <p className="recommendation-summary">{recommendation.description}</p>
+      {recommendation.steps?.length > 0 && <div className="steps-box"><h3>Suggested steps</h3><ol>{recommendation.steps.map((step, index) => <li key={index}>{step}</li>)}</ol></div>}
+      <h3 className="mt-4">Recommended materials</h3>
+      <div className="row g-3 mt-1">
+        {recommendation.materials.map(item => <div className="col-md-6 col-lg-4" key={item.id}>
+          <ProductCard product={item} quantity={item.quantity} checked={selectedProductIds.includes(item.id)} onCheck={() => toggleProduct(item.id)} reason={item.reason} />
+        </div>)}
+      </div>
+      {recommendation.materials.length > 0
+        ? <button type="button" className="btn btn-dark rounded-pill px-4 mt-3" onClick={addSelectedMaterials}>Add selected materials to cart</button>
+        : <p className="muted-copy">The catalogue did not return matching materials. Try describing the project another way.</p>}
+    </section>}
+  </div>
+}

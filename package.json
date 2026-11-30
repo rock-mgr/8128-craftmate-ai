@@ -1,0 +1,25 @@
+{
+  "name": "craftmate-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node --watch server.mjs",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@google/genai": "^2.0.0",
+    "axios": "^1.21.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jotai": "^3.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
+    "vite": "^8.3.6"
+  }
+}
