@@ -59,7 +59,13 @@ function readJsonOutput(outputText) {
   const text = String(outputText || '').trim()
   const jsonText = text.startsWith('{') ? text : (text.match(/\{[\s\S]*\}/) || [])[0]
   if (!jsonText) throw new Error('The AI did not return a project plan.')
-  return JSON.parse(jsonText)
+  try {
+    return JSON.parse(jsonText)
+  } catch {
+    // Models sometimes add a trailing comma even when asked for valid JSON.
+    const correctedJsonText = jsonText.replace(/,\s*([}\]])/g, '$1')
+    return JSON.parse(correctedJsonText)
+  }
 }
 
 function createSafePlan(plan, craftRequest, products) {
@@ -174,7 +180,7 @@ app.post('/api/agent/recommend', async (request, response) => {
       'The customer request is: ' + craftRequest,
       'Use the search_craft_catalog function before choosing materials. Recommend only product IDs returned by that function; do not invent catalogue items.',
       'There is no on-hand stock. The shop sources materials after an order request, so do not discuss stock availability.',
-      'Return only one JSON object with this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"product_id":1,"quantity":1,"reason":"..."}]}.',
+      'Return exactly one valid JSON object with double-quoted property names and string values. Do not include Markdown, comments, or trailing commas. Use this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"product_id":1,"quantity":1,"reason":"..."}]}.',
       'Suggest 2 to 5 distinct useful catalogue products when the catalogue supports the request. Include materials needed to decorate and assemble the project, not just its main base. Quantities must be positive whole numbers. Keep the project suitable for a beginner.',
     ].join('\n')
     const history = [{ type: 'user_input', content: [{ type: 'text', text: prompt }] }]

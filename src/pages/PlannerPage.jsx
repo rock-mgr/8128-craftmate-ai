@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import { Link } from 'wouter'
 import ProductCard from '../components/ProductCard.jsx'
@@ -6,6 +6,7 @@ import { useCart } from '../state/CartStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
 
 export default function PlannerPage() {
+  const recommendationRef = useRef(null)
   const [idea, setIdea] = useState('')
   const [color, setColor] = useState('')
   const [occasion, setOccasion] = useState('')
@@ -16,6 +17,12 @@ export default function PlannerPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const { addToCart } = useCart()
   const { showMessage } = useFlashMessage()
+
+  useEffect(() => {
+    if (recommendation) {
+      recommendationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [recommendation])
 
   const handleSubmit = async event => {
     event.preventDefault()
@@ -53,7 +60,7 @@ export default function PlannerPage() {
         <p>Describe what you want to make, or use the guided choices. The AI agent will suggest a craft idea and materials from our catalogue.</p>
         <Link href="/" className="text-link">Browse trending ideas instead →</Link>
       </section>
-      <section className="planner-form-card">
+      <section className="planner-form-card" aria-busy={isLoading}>
         <form onSubmit={handleSubmit}>
           <label htmlFor="craftIdea" className="form-label">Describe your craft idea</label>
           <textarea id="craftIdea" className="form-control" rows="4" value={idea} onChange={event => setIdea(event.target.value)} placeholder="For example, a small Christmas tree for my desk" maxLength="500" />
@@ -75,12 +82,16 @@ export default function PlannerPage() {
           </select>
           <button className="btn btn-dark rounded-pill px-4 mt-3" type="submit" disabled={isLoading || (!idea.trim() && !(color && occasion && theme))}>{isLoading ? 'Planning your craft…' : 'Ask the AI craft planner'}</button>
         </form>
+        {isLoading && <div className="planner-loading mt-3" role="status" aria-live="polite">
+          <span className="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span>Searching the catalogue and preparing your craft plan…</span>
+        </div>}
         {errorMessage && <div className="alert alert-warning mt-4 mb-0" role="alert">{errorMessage}</div>}
       </section>
     </div>
 
-    {recommendation && <section className="recommendation-panel mt-5">
-      <p className="eyebrow">YOUR AI-GUIDED PLAN</p>
+    {recommendation && <section ref={recommendationRef} className="recommendation-panel mt-5" aria-live="polite">
+      <p className="eyebrow">YOUR PLAN IS READY</p>
       <h2>{recommendation.title}</h2>
       <p className="recommendation-summary">{recommendation.description}</p>
       {recommendation.steps?.length > 0 && <div className="steps-box"><h3>Suggested steps</h3><ol>{recommendation.steps.map((step, index) => <li key={index}>{step}</li>)}</ol></div>}
