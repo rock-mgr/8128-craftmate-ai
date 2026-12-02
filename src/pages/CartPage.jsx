@@ -39,13 +39,13 @@ export default function CartPage() {
       <section className="cart-items">
         {cart.map(item => <article className="cart-line" key={item.product_id}>
           <ImageTile asset="/images/craft-materials.png" position={item.imagePosition} alt={item.name} className="cart-thumb" />
-          <div className="cart-line-copy"><h3>{item.name}</h3><p>{item.description}</p><div className="quantity-control">
+          <div className="cart-line-copy"><h3>{item.name}</h3><p>{item.description}</p>{item.catalogueStatus === 'new' && <p className="form-hint">New AI suggestion · estimated price · will be added to the catalogue with this request</p>}<div className="quantity-control">
             <button type="button" onClick={() => modifyQuantity(item.product_id, item.quantity - 1)} disabled={item.quantity <= 1} aria-label={'Decrease ' + item.name}>−</button>
             <span>{item.quantity}</span>
             <button type="button" onClick={() => modifyQuantity(item.product_id, item.quantity + 1)} aria-label={'Increase ' + item.name}>+</button>
             <button type="button" className="remove-link" onClick={() => removeFromCart(item.product_id)}>Remove</button>
           </div></div>
-          <strong>${(item.price * item.quantity).toFixed(2)}</strong>
+          <strong>{item.catalogueStatus === 'new' ? 'Est. ' : ''}${(item.price * item.quantity).toFixed(2)}</strong>
         </article>)}
         <div className="cart-total"><span>Estimated materials total</span><strong>${getCartTotal().toFixed(2)}</strong></div>
         <p className="form-hint">This is an order request for sourcing materials. No payment or stock reservation is made.</p>

@@ -9,50 +9,28 @@ const port = process.env.PORT || 3001
 
 app.use(express.json({ limit: '10kb' }))
 
-const catalogSearchTool = {
-  type: 'function',
-  name: 'search_craft_catalog',
-  description: 'Search the approved craft materials catalogue stored in the database. Use this tool before recommending items.',
-  parameters: {
-    type: 'object',
-    properties: {
-      keywords: {
-        type: 'array',
-        items: { type: 'string' },
-        description: 'Craft materials or project terms to find in the catalogue.',
-      },
-    },
-    required: ['keywords'],
-  },
-}
-
 const allowedColors = ['Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Purple', 'Pastel', 'Natural']
 const allowedOccasions = ['Anniversary', 'New Year', 'Christmas', 'Religious celebration']
 const allowedThemes = ['Sports', 'Music', 'Film & entertainment', 'Nature', 'Home décor']
 
-function searchCraftCatalog(argumentsObject = {}, products) {
-  const keywords = Array.isArray(argumentsObject.keywords)
-    ? argumentsObject.keywords.map(value => String(value).toLowerCase()).filter(Boolean)
-    : []
-  const matches = products.filter(product => {
-    const searchableText = [product.name, product.description, ...(product.tags || [])].join(' ').toLowerCase()
-    return keywords.some(keyword => searchableText.includes(keyword))
-  })
-  return matches.length ? matches : products
+const ignoredMatchWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'small', 'make', 'want', 'like', 'from', 'into', 'some', 'have', 'craft', 'material', 'materials', 'set', 'pack'])
+
+function matchingWords(value) {
+  return String(value || '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(word => word.length > 2 && !ignoredMatchWords.has(word))
 }
 
-function findRelatedProducts(text, products) {
-  const ignoredWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'small', 'make', 'want', 'like', 'from', 'into', 'some', 'have', 'desk'])
-  const keywords = String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 2 && !ignoredWords.has(word))
-  return products
-    .map(product => {
-      const searchableText = [product.name, product.description, ...(product.tags || [])].join(' ').toLowerCase()
-      const score = keywords.filter(keyword => searchableText.includes(keyword)).length
-      return { product, score }
-    })
-    .filter(result => result.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map(result => result.product)
+function findCatalogMatch(material, products) {
+  const requestedWords = new Set(matchingWords([material.name, ...(material.tags || [])].join(' ')))
+  if (!requestedWords.size) return null
+  const rankedProducts = products.map(product => {
+    const productWords = new Set(matchingWords([product.name, ...(product.tags || [])].join(' ')))
+    const sharedWords = [...requestedWords].filter(word => productWords.has(word))
+    const exactName = String(material.name || '').trim().toLowerCase() === product.name.trim().toLowerCase()
+    return { product, score: sharedWords.length, exactName }
+  }).sort((a, b) => Number(b.exactName) - Number(a.exactName) || b.score - a.score)
+  const best = rankedProducts[0]
+  return best && (best.exactName || best.score >= 2) ? best.product : null
 }
 
 function readJsonOutput(outputText) {
@@ -68,30 +46,42 @@ function readJsonOutput(outputText) {
   }
 }
 
-function createSafePlan(plan, craftRequest, products) {
-  const materials = Array.isArray(plan.materials) ? plan.materials : []
-  const approvedMaterials = materials.flatMap(item => {
-    const product = products.find(entry => entry.id === Number(item.product_id))
-    if (!product) return []
+function createPlanForDisplay(plan, products) {
+  const seenNames = new Set()
+  const seenProductIds = new Set()
+  const materials = (Array.isArray(plan.materials) ? plan.materials : []).slice(0, 10).flatMap((item, index) => {
+    if (!item || typeof item !== 'object') return []
+    const name = String(item.name || '').trim().slice(0, 160)
+    const normalizedName = name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+    if (!name || seenNames.has(normalizedName)) return []
+    seenNames.add(normalizedName)
+    const product = findCatalogMatch(item, products)
     const quantity = Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1)))
-    return [{ ...product, quantity, reason: String(item.reason || 'Suggested for this project.') }]
+    const tags = Array.isArray(item.tags) ? item.tags.map(tag => String(tag).trim().slice(0, 40)).filter(Boolean).slice(0, 8) : []
+    const reason = String(item.reason || 'Suggested for this project.').slice(0, 300)
+    if (product) {
+      if (seenProductIds.has(product.id)) return []
+      seenProductIds.add(product.id)
+      return [{ ...product, quantity, reason, catalogueStatus: 'existing' }]
+    }
+    const estimatedPrice = Number(item.estimated_price)
+    return [{
+      id: `suggested-${index}-${normalizedName.replace(/\s+/g, '-')}`,
+      name,
+      description: String(item.description || 'AI-suggested material for this project.').slice(0, 1000),
+      price: Number.isFinite(estimatedPrice) && estimatedPrice >= 0.01 && estimatedPrice <= 500 ? Math.round(estimatedPrice * 100) / 100 : 1,
+      imagePosition: 'center',
+      tags,
+      quantity,
+      reason,
+      catalogueStatus: 'new',
+    }]
   })
-  const relatedProducts = findRelatedProducts([craftRequest, plan.title, plan.description].join(' '), products)
-  const targetCount = Math.min(5, relatedProducts.length)
-  for (const product of relatedProducts) {
-    if (approvedMaterials.length >= targetCount) break
-    if (approvedMaterials.some(item => item.id === product.id)) continue
-    approvedMaterials.push({
-      ...product,
-      quantity: 1,
-      reason: 'A complementary material from the catalogue for this project.',
-    })
-  }
   return {
     title: String(plan.title || 'Your craft idea'),
-    description: String(plan.description || 'A simple handmade project using materials from our catalogue.'),
+    description: String(plan.description || 'A handmade project planned from your request.'),
     steps: Array.isArray(plan.steps) ? plan.steps.slice(0, 5).map(String) : [],
-    materials: approvedMaterials,
+    materials,
   }
 }
 
@@ -157,8 +147,8 @@ app.post('/api/agent/recommend', async (request, response) => {
   if ((color && !allowedColors.includes(color)) || (occasion && !allowedOccasions.includes(occasion)) || (theme && !allowedThemes.includes(theme))) {
     return response.status(400).json({ message: 'Choose from the available colour, occasion, and theme options.' })
   }
-  if (!craftIdea && !(color && occasion && theme)) {
-    return response.status(400).json({ message: 'Describe your craft idea or choose a colour, occasion, and theme.' })
+  if (!craftIdea && !color && !occasion && !theme) {
+    return response.status(400).json({ message: 'Describe your craft idea or choose at least one option.' })
   }
   if (!process.env.GEMINI_API_KEY) {
     return response.status(503).json({ message: 'Add your Gemini API key to the .env file, then restart the AI server.' })
@@ -172,47 +162,29 @@ app.post('/api/agent/recommend', async (request, response) => {
   const craftRequest = requestDetails.join('. ')
 
   try {
-    const products = await getAllProducts()
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
     const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
     const prompt = [
       'You are CraftMate, a practical craft-planning assistant.',
       'The customer request is: ' + craftRequest,
-      'Use the search_craft_catalog function before choosing materials. Recommend only product IDs returned by that function; do not invent catalogue items.',
-      'There is no on-hand stock. The shop sources materials after an order request, so do not discuss stock availability.',
-      'Return exactly one valid JSON object with double-quoted property names and string values. Do not include Markdown, comments, or trailing commas. Use this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"product_id":1,"quantity":1,"reason":"..."}]}.',
-      'Suggest 2 to 5 distinct useful catalogue products when the catalogue supports the request. Include materials needed to decorate and assemble the project, not just its main base. Quantities must be positive whole numbers. Keep the project suitable for a beginner.',
+      'Use your broad craft knowledge to interpret the request and invent a relevant craft project. The existing shop catalogue is small; do not limit ideas or materials to it, and do not default to Christmas or greeting cards unless the request points there.',
+      'Combine the free-text idea with whichever optional selections are provided. Any selection can be blank. If the request is unusual or underspecified, make a reasonable creative interpretation and explain it in the description.',
+      'When the request is only a colour, occasion, or theme, treat that selection as the main direction and choose a familiar, accessible craft idea that clearly fits it. Do not turn a simple colour request into a narrow specialist technique unless the user asks for that technique.',
+      color ? `The selected colour is ${color}. Make it the dominant visual colour of the finished project and its decorative materials. Use clear, white, natural, or neutral supporting materials when useful; avoid prominent materials in unrelated colours unless they are necessary and explain why.` : '',
+      'Generate a useful bill of materials from general craft knowledge. Include real individual materials and tools that fit the project, rather than only pre-bundled kits. Include enough variety for a complete beginner project, up to 10 distinct items. Do not add unrelated filler.',
+      'For each material include a short name, a practical description, a positive whole-number quantity, an approximate unit price in SGD, useful tags, and a short reason it is needed. Prices are rough planning estimates, not live shop quotes.',
+      'There is no on-hand stock and no payment. Materials are sourced after a reservation request.',
+      'Return exactly one valid JSON object with double-quoted property names and no Markdown, comments, or trailing commas. Use this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"name":"...","description":"...","quantity":1,"estimated_price":2.5,"tags":["..."],"reason":"..."}]}.',
+      'Return 4 to 10 materials where appropriate. Keep steps practical and beginner-friendly. Do not claim that a suggested material is already in the shop catalogue.',
     ].join('\n')
-    const history = [{ type: 'user_input', content: [{ type: 'text', text: prompt }] }]
-    let interaction
-
-    for (let round = 0; round < 4; round += 1) {
-      interaction = await ai.interactions.create({
-        model,
-        store: false,
-        input: history,
-        tools: [catalogSearchTool],
-      })
-      const functionResults = []
-      for (const step of interaction.steps || []) {
-        history.push(step)
-        if (step.type === 'function_call' && step.name === 'search_craft_catalog') {
-          const catalogResults = searchCraftCatalog(step.arguments, products)
-          const functionResult = {
-            type: 'function_result',
-            name: step.name,
-            call_id: step.id,
-            result: [{ type: 'text', text: JSON.stringify(catalogResults) }],
-          }
-          history.push(functionResult)
-          functionResults.push(functionResult)
-        }
-      }
-      if (functionResults.length === 0) break
-    }
-
+    const interaction = await ai.interactions.create({
+      model,
+      store: false,
+      input: [{ type: 'user_input', content: [{ type: 'text', text: prompt }] }],
+    })
     const plan = readJsonOutput(interaction?.output_text)
-    response.json(createSafePlan(plan, craftRequest, products))
+    const products = await getAllProducts()
+    response.json(createPlanForDisplay(plan, products))
   } catch (error) {
     console.error('CraftMate agent request failed:', error.message)
     response.status(502).json({ message: 'The AI agent could not create a materials plan. Please try again.' })

@@ -70,35 +70,63 @@ async function prepareItems(connection, items) {
     throw serviceError('An order must contain at least one material.', 400)
   }
 
-  const quantitiesByProductId = new Map()
-  items.forEach(item => {
-    const productId = Number(item.product_id ?? item.id)
+  const productsByNormalizedName = new Map()
+  const [catalogueRows] = await connection.execute('SELECT id, name, price FROM products')
+  for (const product of catalogueRows) {
+    productsByNormalizedName.set(normalizeProductName(product.name), product)
+  }
+
+  const preparedByProductId = new Map()
+  for (const item of items) {
     const quantity = Number(item.quantity)
-    if (!Number.isInteger(productId) || productId < 1 || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-      throw serviceError('Each material needs a valid product and a quantity from 1 to 20.', 400)
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+      throw serviceError('Each material needs a quantity from 1 to 20.', 400)
     }
-    quantitiesByProductId.set(productId, (quantitiesByProductId.get(productId) || 0) + quantity)
-  })
 
-  for (const quantity of quantitiesByProductId.values()) {
-    if (quantity > 20) throw serviceError('A material quantity cannot exceed 20.', 400)
+    let product
+    if (item.catalogueStatus === 'new') {
+      const name = String(item.name || '').trim().slice(0, 160)
+      const normalizedName = normalizeProductName(name)
+      if (!name || !normalizedName) throw serviceError('A suggested material needs a name.', 400)
+      product = productsByNormalizedName.get(normalizedName)
+      if (!product) {
+        const description = String(item.description || 'AI-suggested material for a craft project.').trim().slice(0, 1000)
+        const price = Number(item.price ?? item.estimated_price)
+        if (!Number.isFinite(price) || price < 0.01 || price > 500) {
+          throw serviceError('Each new material needs an estimated price from $0.01 to $500.', 400)
+        }
+        const tags = Array.isArray(item.tags)
+          ? item.tags.map(tag => String(tag).trim().slice(0, 40)).filter(Boolean).slice(0, 8)
+          : []
+        const [result] = await connection.execute(
+          'INSERT INTO products (name, description, price, image_position, tags) VALUES (?, ?, ?, ?, ?)',
+          [name, description || 'AI-suggested material for a craft project.', Math.round(price * 100) / 100, 'center', JSON.stringify(tags)],
+        )
+        product = { id: result.insertId, name, price }
+        productsByNormalizedName.set(normalizedName, product)
+      }
+    } else {
+      const productId = Number(item.product_id ?? item.id)
+      if (!Number.isInteger(productId) || productId < 1) {
+        throw serviceError('One or more selected materials are not in the catalogue.', 400)
+      }
+      const [rows] = await connection.execute('SELECT id, name, price FROM products WHERE id = ?', [productId])
+      product = rows[0]
+      if (!product) throw serviceError('One or more selected materials are not in the catalogue.', 400)
+    }
+
+    const productId = Number(product.id)
+    const existing = preparedByProductId.get(productId)
+    const combinedQuantity = (existing?.quantity || 0) + quantity
+    if (combinedQuantity > 20) throw serviceError('A material quantity cannot exceed 20.', 400)
+    preparedByProductId.set(productId, { product, quantity: combinedQuantity })
   }
 
-  const productIds = [...quantitiesByProductId.keys()]
-  const placeholders = productIds.map(() => '?').join(', ')
-  const [products] = await connection.execute(
-    `SELECT id, name, price FROM products WHERE id IN (${placeholders})`,
-    productIds,
-  )
-  if (products.length !== productIds.length) {
-    throw serviceError('One or more selected materials are not in the catalogue.', 400)
-  }
+  return [...preparedByProductId.values()]
+}
 
-  const productsById = new Map(products.map(product => [Number(product.id), product]))
-  return productIds.map(productId => ({
-    product: productsById.get(productId),
-    quantity: quantitiesByProductId.get(productId),
-  }))
+function normalizeProductName(value) {
+  return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
 async function insertItems(connection, orderId, preparedItems) {
@@ -120,7 +148,7 @@ export async function getAllOrders() {
 
 /**
  * Saves a material request and its items as one database transaction.
- * @param {{customerName: string, notes?: string, items: Array<{product_id?: number, id?: number, quantity: number}>}} orderDetails
+ * @param {{customerName: string, notes?: string, items: Array<{product_id?: number, id?: number|string, name?: string, description?: string, price?: number, tags?: string[], catalogueStatus?: string, quantity: number}>}} orderDetails
  * @returns {Promise<object>} The saved order with its database ID and catalogue items.
  */
 export async function createOrder(orderDetails) {
