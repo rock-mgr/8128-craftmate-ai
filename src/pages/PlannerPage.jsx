@@ -6,7 +6,10 @@ import { useCart } from '../state/CartStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
 
 export default function PlannerPage() {
-  const [craftRequest, setCraftRequest] = useState('')
+  const [idea, setIdea] = useState('')
+  const [color, setColor] = useState('')
+  const [occasion, setOccasion] = useState('')
+  const [theme, setTheme] = useState('')
   const [recommendation, setRecommendation] = useState(null)
   const [selectedProductIds, setSelectedProductIds] = useState([])
   const [isLoading, setIsLoading] = useState(false)
@@ -20,11 +23,11 @@ export default function PlannerPage() {
     setErrorMessage('')
     setRecommendation(null)
     try {
-      const response = await axios.post('/api/agent/recommend', { request: craftRequest })
+      const response = await axios.post('/api/agent/recommend', { idea, color, occasion, theme })
       setRecommendation(response.data)
       setSelectedProductIds(response.data.materials.map(item => item.id))
     } catch (error) {
-      setErrorMessage(error.response?.data?.message || 'The AI planner could not respond. Check that the server is running and your API key is set.')
+      setErrorMessage(error.response?.data?.message || 'The AI planner could not respond. Check that the Express server, database, and API key are set up.')
     } finally {
       setIsLoading(false)
     }
@@ -47,15 +50,30 @@ export default function PlannerPage() {
     <div className="planner-layout">
       <section className="planner-intro">
         <h1>What would you<br /><em>like to make?</em></h1>
-        <p>Describe your idea. The AI agent will look through our craft catalogue and suggest a project plan and materials.</p>
+        <p>Describe what you want to make, or use the guided choices. The AI agent will suggest a craft idea and materials from our catalogue.</p>
         <Link href="/" className="text-link">Browse trending ideas instead →</Link>
       </section>
       <section className="planner-form-card">
         <form onSubmit={handleSubmit}>
-          <label htmlFor="craftRequest" className="form-label">Tell us your idea</label>
-          <textarea id="craftRequest" className="form-control" rows="4" maxLength="500" required value={craftRequest} onChange={event => setCraftRequest(event.target.value)} placeholder="For example: I want to make a small Christmas tree for my desk…" />
-          <div className="form-hint">Use a few details such as who it is for, colours, or how much time you have.</div>
-          <button className="btn btn-dark rounded-pill px-4 mt-3" type="submit" disabled={isLoading || !craftRequest.trim()}>{isLoading ? 'Planning your craft…' : 'Ask the AI craft planner'}</button>
+          <label htmlFor="craftIdea" className="form-label">Describe your craft idea</label>
+          <textarea id="craftIdea" className="form-control" rows="4" value={idea} onChange={event => setIdea(event.target.value)} placeholder="For example, a small Christmas tree for my desk" maxLength="500" />
+          <div className="form-hint mt-2">You can type an idea, use all three choices below, or combine both. If you leave this blank, choose a colour, occasion, and theme.</div>
+          <label htmlFor="craftColor" className="form-label mt-3">Choose a colour (optional)</label>
+          <select id="craftColor" className="form-select" value={color} onChange={event => setColor(event.target.value)}>
+            <option value="">Choose a colour</option>
+            {['Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Purple', 'Pastel', 'Natural'].map(option => <option key={option} value={option}>{option}</option>)}
+          </select>
+          <label htmlFor="craftOccasion" className="form-label mt-3">Choose an occasion (optional)</label>
+          <select id="craftOccasion" className="form-select" value={occasion} onChange={event => setOccasion(event.target.value)}>
+            <option value="">Choose an occasion</option>
+            {['Anniversary', 'New Year', 'Christmas', 'Religious celebration'].map(option => <option key={option} value={option}>{option}</option>)}
+          </select>
+          <label htmlFor="craftTheme" className="form-label mt-3">Choose a theme or interest (optional)</label>
+          <select id="craftTheme" className="form-select" value={theme} onChange={event => setTheme(event.target.value)}>
+            <option value="">Choose a theme or interest</option>
+            {['Sports', 'Music', 'Film & entertainment', 'Nature', 'Home décor'].map(option => <option key={option} value={option}>{option}</option>)}
+          </select>
+          <button className="btn btn-dark rounded-pill px-4 mt-3" type="submit" disabled={isLoading || (!idea.trim() && !(color && occasion && theme))}>{isLoading ? 'Planning your craft…' : 'Ask the AI craft planner'}</button>
         </form>
         {errorMessage && <div className="alert alert-warning mt-4 mb-0" role="alert">{errorMessage}</div>}
       </section>
@@ -74,7 +92,7 @@ export default function PlannerPage() {
       </div>
       {recommendation.materials.length > 0
         ? <button type="button" className="btn btn-dark rounded-pill px-4 mt-3" onClick={addSelectedMaterials}>Add selected materials to cart</button>
-        : <p className="muted-copy">The catalogue did not return matching materials. Try describing the project another way.</p>}
+        : <p className="muted-copy">The catalogue did not return matching materials. Try describing your idea differently or changing the guided choices.</p>}
     </section>}
   </div>
 }

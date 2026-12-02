@@ -21,7 +21,7 @@ export default function CraftIdeasPage() {
       try {
         const [ideasResponse, productsResponse] = await Promise.all([
           axios.get('/data/craftIdeas.json'),
-          axios.get('/data/products.json'),
+          axios.get('/api/products'),
         ])
         setIdeas(ideasResponse.data)
         setProducts(productsResponse.data)

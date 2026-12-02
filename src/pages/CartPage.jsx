@@ -12,14 +12,24 @@ export default function CartPage() {
   const [, setLocation] = useLocation()
   const [customerName, setCustomerName] = useState('')
   const [orderNotes, setOrderNotes] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const placeOrder = event => {
+  const placeOrder = async event => {
     event.preventDefault()
     if (!cart.length) return
-    createOrder({ customerName, notes: orderNotes, items: cart, total: getCartTotal() })
-    clearCart()
-    showMessage('Your craft materials request has been placed.')
-    setLocation('/orders')
+    setIsSubmitting(true)
+    setErrorMessage('')
+    try {
+      await createOrder({ customerName, notes: orderNotes, items: cart })
+      clearCart()
+      showMessage('Your craft materials request has been placed.')
+      setLocation('/orders')
+    } catch (error) {
+      setErrorMessage(error.response?.data?.message || 'The order request could not be saved. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return <div className="container content-page">
@@ -42,11 +52,12 @@ export default function CartPage() {
       </section>
       <form className="order-form-card" onSubmit={placeOrder}>
         <h2>Place a materials request</h2>
+        {errorMessage && <div className="alert alert-warning" role="alert">{errorMessage}</div>}
         <label htmlFor="customerName" className="form-label">Name</label>
         <input id="customerName" className="form-control" required maxLength="80" value={customerName} onChange={event => setCustomerName(event.target.value)} />
         <label htmlFor="orderNotes" className="form-label mt-3">Project notes</label>
         <textarea id="orderNotes" className="form-control" rows="4" value={orderNotes} onChange={event => setOrderNotes(event.target.value)} placeholder="Optional colours, sizes, or other details" />
-        <button className="btn btn-dark rounded-pill w-100 mt-4" type="submit">Submit order request</button>
+        <button className="btn btn-dark rounded-pill w-100 mt-4" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Submitting…' : 'Submit order request'}</button>
       </form>
     </div>}
   </div>

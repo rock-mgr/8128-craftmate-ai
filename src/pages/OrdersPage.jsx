@@ -4,18 +4,24 @@ import { useOrders } from '../state/OrdersStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
 
 export default function OrdersPage() {
-  const { orders, updateOrder, deleteOrder } = useOrders()
+  const { orders, setOrders, updateOrder, deleteOrder } = useOrders()
   const { showMessage } = useFlashMessage()
   const [products, setProducts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const [editingOrderId, setEditingOrderId] = useState(null)
   const [editValues, setEditValues] = useState({ customerName: '', notes: '', items: [] })
   const [newProductId, setNewProductId] = useState('')
 
   useEffect(() => {
-    axios.get('/data/products.json')
-      .then(response => setProducts(response.data))
-      .catch(() => setProducts([]))
-  }, [])
+    Promise.all([axios.get('/api/orders'), axios.get('/api/products')])
+      .then(([ordersResponse, productsResponse]) => {
+        setOrders(ordersResponse.data)
+        setProducts(productsResponse.data)
+      })
+      .catch(() => setLoadError('Order requests or materials could not be loaded. Check that the Express server and database are running.'))
+      .finally(() => setIsLoading(false))
+  }, [setOrders])
 
   const calculateTotal = items => items.reduce((total, item) => total + item.price * item.quantity, 0)
 
@@ -52,41 +58,49 @@ export default function OrdersPage() {
     setNewProductId('')
   }
 
-  const saveEdit = event => {
+  const saveEdit = async event => {
     event.preventDefault()
     if (editValues.items.length === 0) {
       showMessage('An order must contain at least one material.', 'secondary')
       return
     }
-    updateOrder(editingOrderId, {
-      customerName: editValues.customerName,
-      notes: editValues.notes,
-      items: editValues.items,
-      total: calculateTotal(editValues.items),
-    })
-    setEditingOrderId(null)
-    showMessage('Order details and materials updated.')
+    try {
+      await updateOrder(editingOrderId, {
+        customerName: editValues.customerName,
+        notes: editValues.notes,
+        items: editValues.items,
+      })
+      setEditingOrderId(null)
+      showMessage('Order details and materials updated.')
+    } catch (error) {
+      showMessage(error.response?.data?.message || 'The order could not be updated. Please try again.', 'secondary')
+    }
   }
 
-  const handleDelete = orderId => {
+  const handleDelete = async orderId => {
     if (window.confirm('Delete this order request?')) {
-      deleteOrder(orderId)
-      showMessage('Order deleted.', 'secondary')
+      try {
+        await deleteOrder(orderId)
+        showMessage('Order deleted.', 'secondary')
+      } catch (error) {
+        showMessage(error.response?.data?.message || 'The order could not be deleted. Please try again.', 'secondary')
+      }
     }
   }
 
   return <div className="container content-page">
     <p className="eyebrow">ORDER DESK</p>
     <h1>Materials <em>requests.</em></h1>
-    <p className="page-lead">Review, edit or remove submitted craft-material requests. This demo keeps orders in app state for the current session.</p>
-    {orders.length === 0 ? <div className="empty-state"><h2>No requests yet</h2><p>Submit a materials request from your cart and it will appear here.</p><a href="/" className="btn btn-dark rounded-pill px-4">Find a craft idea</a></div> : <div className="orders-list">
+    <p className="page-lead">Review, edit or remove submitted craft-material requests. Orders are saved in the database.</p>
+    {loadError && <div className="alert alert-warning" role="alert">{loadError}</div>}
+    {isLoading ? <p className="muted-copy">Loading order requests…</p> : loadError ? null : orders.length === 0 ? <div className="empty-state"><h2>No requests yet</h2><p>Submit a materials request from your cart and it will appear here.</p><a href="/" className="btn btn-dark rounded-pill px-4">Find a craft idea</a></div> : <div className="orders-list">
       {orders.map(order => {
         const isEditing = editingOrderId === order.id
         const items = isEditing ? editValues.items : order.items
         const total = isEditing ? calculateTotal(items) : Number(order.total)
 
         return <article className="order-card" key={order.id}>
-          <div className="order-card-top"><div><p className="eyebrow">{order.id}</p><h2>{order.customerName}</h2></div><span className="order-status">{order.status}</span></div>
+          <div className="order-card-top"><div><p className="eyebrow">ORDER-{order.id}</p><h2>{order.customerName}</h2></div><span className="order-status">{order.status}</span></div>
           <p className="order-date">Submitted {order.createdAt}</p>
           <ul className="order-item-list">{items.map(item => <li key={item.product_id}>
             {isEditing ? <><span>{item.name}</span><span className="order-item-edit-actions">
