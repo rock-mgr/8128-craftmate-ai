@@ -5,6 +5,37 @@ import ProductCard from '../components/ProductCard.jsx'
 import { useCart } from '../state/CartStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
 
+const MATERIAL_IMAGE_SETS = {
+  anniversary: ['/images/craft-materials-anniversary1.jpg', '/images/craft-materials-anniversary2.jpg'],
+  'new year': ['/images/craft-materials-chinese-new-year1.jpg', '/images/craft-materials-chinese-new-year2.jpg'],
+  christmas: ['/images/craft-materials-christmas1.jpg', '/images/craft-materials-christmas2.jpg'],
+  'religious celebration': ['/images/craft-materials-religious-celebrations1.jpg', '/images/craft-materials-religious-celebrations2.jpg'],
+  festivals: ['/images/craft-materials-festivals1.jpg', '/images/craft-materials-festivals2.jpg'],
+  valentine: ['/images/craft-materials-valentine1.jpg', '/images/craft-materials-valentine2.jpg'],
+}
+
+const MATERIAL_IMAGE_POSITIONS = ['top-left', 'top-right', 'bottom-left', 'bottom-right']
+
+function getThemeMaterialImages(occasion, theme, idea, recommendation) {
+  const normalizedOccasion = String(occasion || '').trim().toLowerCase()
+  if (normalizedOccasion === 'anniversary') return MATERIAL_IMAGE_SETS.anniversary
+  if (normalizedOccasion === 'new year') return MATERIAL_IMAGE_SETS['new year']
+  if (normalizedOccasion === 'christmas') return MATERIAL_IMAGE_SETS.christmas
+  if (normalizedOccasion === 'religious celebration') return MATERIAL_IMAGE_SETS['religious celebration']
+
+  const requestText = [theme, idea, recommendation?.title, recommendation?.description]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+  if (/\b(valentine|valentine's|valentines)\b/.test(requestText)) return MATERIAL_IMAGE_SETS.valentine
+  if (/\b(anniversary|wedding anniversary)\b/.test(requestText)) return MATERIAL_IMAGE_SETS.anniversary
+  if (/\b(chinese new year|lunar new year|new year)\b/.test(requestText)) return MATERIAL_IMAGE_SETS['new year']
+  if (/\b(christmas|xmas)\b/.test(requestText)) return MATERIAL_IMAGE_SETS.christmas
+  if (/\b(religious celebration|hari raya|deepavali|diwali|eid|easter|ramadan)\b/.test(requestText)) return MATERIAL_IMAGE_SETS['religious celebration']
+  if (/\bfestival(s)?\b/.test(requestText)) return MATERIAL_IMAGE_SETS.festivals
+  return []
+}
+
 export default function PlannerPage() {
   const recommendationRef = useRef(null)
   const [idea, setIdea] = useState('')
@@ -17,6 +48,7 @@ export default function PlannerPage() {
   const [errorMessage, setErrorMessage] = useState('')
   const { addToCart } = useCart()
   const { showMessage } = useFlashMessage()
+  const themeMaterialImages = getThemeMaterialImages(occasion, theme, idea, recommendation)
 
   useEffect(() => {
     if (recommendation) {
@@ -102,10 +134,18 @@ export default function PlannerPage() {
       <p className="recommendation-summary">{recommendation.description}</p>
       {recommendation.steps?.length > 0 && <div className="steps-box"><h3>Suggested steps</h3><ol>{recommendation.steps.map((step, index) => <li key={index}>{step}</li>)}</ol></div>}
       <h3 className="mt-4">Recommended materials</h3>
-      <p className="form-hint">Existing catalogue items use their listed price. New suggestions show an estimated price and are added to the catalogue when you submit a materials request.</p>
+      <p className="form-hint">Existing catalogue items use their listed price. New suggestions show an estimated price and are added to the catalogue when you submit a materials request. Theme materials sheets are illustrative when an exact item photo is unavailable.</p>
       <div className="row g-3 mt-1">
-        {recommendation.materials.map(item => <div className="col-md-6 col-lg-4" key={item.id}>
-          <ProductCard product={item} quantity={item.quantity} checked={selectedProductIds.includes(item.id)} onCheck={() => toggleProduct(item.id)} reason={item.reason} />
+        {recommendation.materials.map((item, index) => <div className="col-md-6 col-lg-4" key={item.id}>
+          <ProductCard
+            product={item}
+            quantity={item.quantity}
+            checked={selectedProductIds.includes(item.id)}
+            onCheck={() => toggleProduct(item.id)}
+            reason={item.reason}
+            themeMaterialImage={themeMaterialImages.length ? themeMaterialImages[index % themeMaterialImages.length] : null}
+            themeMaterialPosition={MATERIAL_IMAGE_POSITIONS[index % MATERIAL_IMAGE_POSITIONS.length]}
+          />
         </div>)}
       </div>
       {recommendation.materials.length > 0
