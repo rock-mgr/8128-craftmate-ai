@@ -3,40 +3,924 @@
     "id": 1,
     "title": "Tabletop Christmas Tree",
     "description": "Make a small felt tree with a warm, handmade look for a desk or shelf.",
-    "category": "Seasonal favourite",
+    "occasion": "Christmas",
+    "category": "Christmas",
     "difficulty": "Easy",
     "time": "About 45 minutes",
+    "materials": [
+      {
+        "productId": 1,
+        "quantity": 1
+      },
+      {
+        "productId": 2,
+        "quantity": 1
+      },
+      {
+        "productId": 3,
+        "quantity": 1
+      }
+    ],
     "imagePosition": "top-left",
-    "materials": [{ "productId": 1, "quantity": 1 }, { "productId": 2, "quantity": 1 }, { "productId": 3, "quantity": 1 }]
+    "imageAsset": "/images/craft-ideas-christmas1.jpg"
   },
   {
     "id": 2,
-    "title": "Layered Greeting Card",
-    "description": "Create a keepsake card with layered paper shapes, a ribbon and a personal note.",
-    "category": "Thoughtful gift",
+    "title": "Layered Christmas Greeting Card",
+    "description": "Create a keepsake card with layered winter shapes, ribbon and a personal note.",
+    "occasion": "Christmas",
+    "category": "Christmas",
     "difficulty": "Easy",
     "time": "About 30 minutes",
+    "materials": [
+      {
+        "productId": 4,
+        "quantity": 1
+      },
+      {
+        "productId": 5,
+        "quantity": 1
+      }
+    ],
     "imagePosition": "top-right",
-    "materials": [{ "productId": 4, "quantity": 1 }, { "productId": 5, "quantity": 1 }]
+    "imageAsset": "/images/craft-ideas-christmas1.jpg"
   },
   {
     "id": 3,
-    "title": "Beaded Keychain",
-    "description": "Choose your colours and make a cheerful accessory to carry every day.",
-    "category": "Quick project",
+    "title": "Beaded Christmas Keychain",
+    "description": "Thread festive beads onto a key ring for a small handmade seasonal gift.",
+    "occasion": "Christmas",
+    "category": "Christmas",
     "difficulty": "Easy",
     "time": "About 25 minutes",
+    "materials": [
+      {
+        "productId": 6,
+        "quantity": 1
+      },
+      {
+        "productId": 7,
+        "quantity": 1
+      }
+    ],
     "imagePosition": "bottom-left",
-    "materials": [{ "productId": 6, "quantity": 1 }, { "productId": 7, "quantity": 1 }]
+    "imageAsset": "/images/craft-ideas-christmas1.jpg"
   },
   {
     "id": 4,
-    "title": "Felt Flower Bouquet",
-    "description": "Arrange colourful felt blooms into a small bouquet that never wilts.",
-    "category": "Made to keep",
+    "title": "Felt Christmas Flower Ornament",
+    "description": "Make a soft felt flower ornament with a ribbon loop for the tree.",
+    "occasion": "Christmas",
+    "category": "Christmas",
     "difficulty": "Beginner friendly",
-    "time": "About 60 minutes",
+    "time": "About 50 minutes",
+    "materials": [
+      {
+        "productId": 8,
+        "quantity": 1
+      },
+      {
+        "productId": 9,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-christmas1.jpg",
+    "imagePosition": "bottom-right"
+  },
+  {
+    "id": "christmas-2-1",
+    "title": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals! — Design 1",
+    "description": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals!. Kit photo and contents are linked below.",
+    "occasion": "Christmas",
+    "category": "Christmas",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 10,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-christmas2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/scratch-art-christmas-ornament-deco-12-magical-holiday-pals-en/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/scratch-art-christmas-ornament-deco-02_z23x-ln.jpg"
+  },
+  {
+    "id": "christmas-2-2",
+    "title": "Penguin, Reindeer, Angel, Bells",
+    "description": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals!. Kit photo and contents are linked below.",
+    "occasion": "Christmas",
+    "category": "Christmas",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 10,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-christmas2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/scratch-art-christmas-ornament-deco-12-magical-holiday-pals-en/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/scratch-art-christmas-ornament-deco-06_6r4y-r8.jpg"
+  },
+  {
+    "id": "christmas-2-3",
+    "title": "Snowman, Gingerbreadman, Santa, Christmas Tree",
+    "description": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals!. Kit photo and contents are linked below.",
+    "occasion": "Christmas",
+    "category": "Christmas",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 10,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-christmas2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/scratch-art-christmas-ornament-deco-12-magical-holiday-pals-en/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/scratch-art-christmas-ornament-deco-07_mci4-hi.jpg"
+  },
+  {
+    "id": "christmas-2-4",
+    "title": "Gingerbread House, Christmas Present, Christmas Sock, Christmas Wreath",
+    "description": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals!. Kit photo and contents are linked below.",
+    "occasion": "Christmas",
+    "category": "Christmas",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 10,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-christmas2.jpg",
     "imagePosition": "bottom-right",
-    "materials": [{ "productId": 8, "quantity": 1 }, { "productId": 9, "quantity": 1 }]
+    "sourceUrl": "https://www.ckcreatives.com.sg/scratch-art-christmas-ornament-deco-12-magical-holiday-pals-en/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/scratch-art-christmas-ornament-deco-08_ock2-rq.jpg"
+  },
+  {
+    "id": "chinese-new-year-1-1",
+    "title": "Felt Chinese New Year Fan Pack of 5 - Sakura — Design 1",
+    "description": "Felt Chinese New Year Fan Pack of 5 - Sakura. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 11,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-chinese-new-year-fan-pack-of-5-sakura/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/18/felt-cny-fan-sakura-01.jpg"
+  },
+  {
+    "id": "chinese-new-year-1-2",
+    "title": "Felt Chinese New Year Fan Pack of 5 - Sakura — Design 2",
+    "description": "Felt Chinese New Year Fan Pack of 5 - Sakura. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 11,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year1.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-chinese-new-year-fan-pack-of-5-sakura/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/18/felt-cny-fan-sakura-01.jpg"
+  },
+  {
+    "id": "chinese-new-year-1-3",
+    "title": "Felt Chinese New Year Fan Pack of 5 - Sakura — Design 3",
+    "description": "Felt Chinese New Year Fan Pack of 5 - Sakura. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 11,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year1.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-chinese-new-year-fan-pack-of-5-sakura/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/18/felt-cny-fan-sakura-01.jpg"
+  },
+  {
+    "id": "chinese-new-year-1-4",
+    "title": "Felt Chinese New Year Fan Pack of 5 - Sakura — Design 4",
+    "description": "Felt Chinese New Year Fan Pack of 5 - Sakura. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 11,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year1.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-chinese-new-year-fan-pack-of-5-sakura/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/18/felt-cny-fan-sakura-01.jpg"
+  },
+  {
+    "id": "chinese-new-year-2-1",
+    "title": "Felt Lunar New Year Lion Dance Decorative Art Stand",
+    "description": "Felt Lunar New Year Lion Dance Decorative Art Stand - Choose From 5 Colours!. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 12,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-lunar-new-year-lion-dance-decorative-art-stand-choose-from-5-colours/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/lion-dance-felt-art-stand-02_vzuu-qc.jpg"
+  },
+  {
+    "id": "chinese-new-year-2-2",
+    "title": "Felt Lunar New Year Lion Dance Decorative Art Stand - Green",
+    "description": "Felt Lunar New Year Lion Dance Decorative Art Stand - Choose From 5 Colours!. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 12,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-lunar-new-year-lion-dance-decorative-art-stand-choose-from-5-colours/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/lion-dance-felt-art-stand-06_1nep-xe.jpg"
+  },
+  {
+    "id": "chinese-new-year-2-3",
+    "title": "Felt Lunar New Year Lion Dance Decorative Art Stand - Yellow",
+    "description": "Felt Lunar New Year Lion Dance Decorative Art Stand - Choose From 5 Colours!. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 12,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-lunar-new-year-lion-dance-decorative-art-stand-choose-from-5-colours/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/lion-dance-felt-art-stand-07_3pds-hs.jpg"
+  },
+  {
+    "id": "chinese-new-year-2-4",
+    "title": "Felt Lunar New Year Lion Dance Decorative Art Stand - Pink",
+    "description": "Felt Lunar New Year Lion Dance Decorative Art Stand - Choose From 5 Colours!. Kit photo and contents are linked below.",
+    "occasion": "Chinese New Year",
+    "category": "Chinese New Year",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 12,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-chinese-new-year2.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-lunar-new-year-lion-dance-decorative-art-stand-choose-from-5-colours/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/lion-dance-felt-art-stand-08_mjuh-c0.jpg"
+  },
+  {
+    "id": "anniversary-1-1",
+    "title": "Wooden Rose Deco Stand Painting Kit - Love Rose / Blooming Rose -  Kit",
+    "description": "Rose Deco Stand Painting Kit - Love Rose / Blooming Rose. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 13,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/rose-deco-stand-painting-kit-love-rose-blooming-rose/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/wooden-rose-deco-stand-painting-kit-02_pl9d-vn.jpg"
+  },
+  {
+    "id": "anniversary-1-2",
+    "title": "Wooden Rose Deco Stand Painting Kit - Love Rose / Blooming Rose - Kit",
+    "description": "Rose Deco Stand Painting Kit - Love Rose / Blooming Rose. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 13,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary1.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/rose-deco-stand-painting-kit-love-rose-blooming-rose/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/wooden-rose-deco-stand-painting-kit-03_rzg1-eu.png"
+  },
+  {
+    "id": "anniversary-1-3",
+    "title": "Wooden Rose Deco Stand Painting Kit - Love Rose",
+    "description": "Rose Deco Stand Painting Kit - Love Rose / Blooming Rose. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 13,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary1.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/rose-deco-stand-painting-kit-love-rose-blooming-rose/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/wooden-rose-deco-stand-painting-kit-06_8oiq-t7.jpg"
+  },
+  {
+    "id": "anniversary-1-4",
+    "title": "Wooden Rose Deco Stand Painting Kit - Blooming Rose",
+    "description": "Rose Deco Stand Painting Kit - Love Rose / Blooming Rose. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 13,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary1.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/rose-deco-stand-painting-kit-love-rose-blooming-rose/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/wooden-rose-deco-stand-painting-kit-07_ozu4-7y.jpg"
+  },
+  {
+    "id": "anniversary-2-1",
+    "title": "Flower Deco Painting - Tulip / Sunflower / Orchid / Hibiscus / Daisy - Kit",
+    "description": "Flower Deco Painting Kit - Tulip / Sunflower / Orchid / Hibiscus / Daisy. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 14,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/flower-deco-painting-kit-tulip-sunflower-orchid-hibiscus-daisy/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/flower-deco-painting-stand-kit-02_70nu-k9.jpg"
+  },
+  {
+    "id": "anniversary-2-2",
+    "title": "Flower Deco Painting - Tulip / Sunflower / Orchid / Hibiscus / Daisy - Kit",
+    "description": "Flower Deco Painting Kit - Tulip / Sunflower / Orchid / Hibiscus / Daisy. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 14,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/flower-deco-painting-kit-tulip-sunflower-orchid-hibiscus-daisy/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/flower-deco-painting-stand-kit-03_qynt-au.jpg"
+  },
+  {
+    "id": "anniversary-2-3",
+    "title": "Flower Deco Painting - Tulip",
+    "description": "Flower Deco Painting Kit - Tulip / Sunflower / Orchid / Hibiscus / Daisy. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 14,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/flower-deco-painting-kit-tulip-sunflower-orchid-hibiscus-daisy/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/flower-deco-painting-stand-kit-06_vxoi-7n.jpg"
+  },
+  {
+    "id": "anniversary-2-4",
+    "title": "Flower Deco Painting - Sunflower",
+    "description": "Flower Deco Painting Kit - Tulip / Sunflower / Orchid / Hibiscus / Daisy. Kit photo and contents are linked below.",
+    "occasion": "Anniversary",
+    "category": "Anniversary",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 14,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-anniversary2.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/flower-deco-painting-kit-tulip-sunflower-orchid-hibiscus-daisy/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/flower-deco-painting-stand-kit-07_dehg-l1.jpg"
+  },
+  {
+    "id": "religious-celebrations-1-1",
+    "title": "3D Hari Raya Deco Stand Kit — Design 1",
+    "description": "3D Hari Raya Deco Stand Kit. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 15,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/3d-hari-raya-deco-stand-kit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/19/3d-hari-raya-deco-stand-02_57u5-9q.jpg"
+  },
+  {
+    "id": "religious-celebrations-1-2",
+    "title": "Mosque",
+    "description": "3D Hari Raya Deco Stand Kit. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 15,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations1.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/3d-hari-raya-deco-stand-kit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/19/3d-hari-raya-deco-stand-06_zhib-6i.jpg"
+  },
+  {
+    "id": "religious-celebrations-1-3",
+    "title": "Kampung House",
+    "description": "3D Hari Raya Deco Stand Kit. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 15,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations1.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/3d-hari-raya-deco-stand-kit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/19/3d-hari-raya-deco-stand-07_s50g-hi.jpg"
+  },
+  {
+    "id": "religious-celebrations-1-4",
+    "title": "Kampung House",
+    "description": "3D Hari Raya Deco Stand Kit. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 15,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations1.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/3d-hari-raya-deco-stand-kit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/19/3d-hari-raya-deco-stand-07_s50g-hi.jpg"
+  },
+  {
+    "id": "religious-celebrations-2-1",
+    "title": "Deepavali Wooden Keepsake - 6 Intricate Designs! — Design 1",
+    "description": "Deepavali Wooden Keepsake - 6 Intricate Designs!. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 16,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/deepavali-wooden-keepsake-6-intricate-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/deepavali-wooden-keepsake-02_nu01-jt.jpg"
+  },
+  {
+    "id": "religious-celebrations-2-2",
+    "title": "Deepavali Wooden Keepsake - Ganesha",
+    "description": "Deepavali Wooden Keepsake - 6 Intricate Designs!. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 16,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/deepavali-wooden-keepsake-6-intricate-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/deepavali-wooden-keepsake-06_ymrg-yg.jpg"
+  },
+  {
+    "id": "religious-celebrations-2-3",
+    "title": "Deepavali Wooden Keepsake - Light Lantern",
+    "description": "Deepavali Wooden Keepsake - 6 Intricate Designs!. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 16,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/deepavali-wooden-keepsake-6-intricate-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/deepavali-wooden-keepsake-07_8fzh-ps.jpg"
+  },
+  {
+    "id": "religious-celebrations-2-4",
+    "title": "Deepavali Wooden Keepsake - Lotus Lantern",
+    "description": "Deepavali Wooden Keepsake - 6 Intricate Designs!. Kit photo and contents are linked below.",
+    "occasion": "Religious celebrations",
+    "category": "Religious celebrations",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 16,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-religious-celebrations2.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/deepavali-wooden-keepsake-6-intricate-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/deepavali-wooden-keepsake-08_zsoz-yl.jpg"
+  },
+  {
+    "id": "festivals-1-1",
+    "title": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit — Design 1",
+    "description": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 17,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mid-autumn-felt-hanging-deco-kit-moon-princess-moon-rabbit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/felt-mid-autumn-hanging-deco-02_b0uw-nb.jpg"
+  },
+  {
+    "id": "festivals-1-2",
+    "title": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess",
+    "description": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 17,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals1.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mid-autumn-felt-hanging-deco-kit-moon-princess-moon-rabbit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/felt-mid-autumn-hanging-deco-06_mlbe-mm.jpg"
+  },
+  {
+    "id": "festivals-1-3",
+    "title": "Mid-Autumn Felt Hanging Deco Kit - Moon Rabbit",
+    "description": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 17,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals1.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mid-autumn-felt-hanging-deco-kit-moon-princess-moon-rabbit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/felt-mid-autumn-hanging-deco-07_q59y-wz.jpg"
+  },
+  {
+    "id": "festivals-1-4",
+    "title": "Design 4",
+    "description": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 17,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals1.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mid-autumn-felt-hanging-deco-kit-moon-princess-moon-rabbit/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/variant_image/23/felt-mid-autumn-hanging-deco-06_7vc8-2g.jpg"
+  },
+  {
+    "id": "festivals-2-1",
+    "title": "Singapore Theme Batik Painting Kit - Choose From 12 Designs! — Design 1",
+    "description": "Singapore Theme Batik Painting Kit - Choose From 12 Designs!. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 18,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/singapore-theme-batik-painting-kit-choose-from-12-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/batik-painting-kit-ck-02.jpg"
+  },
+  {
+    "id": "festivals-2-2",
+    "title": "Singapore Theme Batik Painting Kit - Changi Jewel Airport",
+    "description": "Singapore Theme Batik Painting Kit - Choose From 12 Designs!. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 18,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/singapore-theme-batik-painting-kit-choose-from-12-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/BPCK-01.jpg"
+  },
+  {
+    "id": "festivals-2-3",
+    "title": "Singapore Theme Batik Painting Kit - Singapore Zoo",
+    "description": "Singapore Theme Batik Painting Kit - Choose From 12 Designs!. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 18,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/singapore-theme-batik-painting-kit-choose-from-12-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/BPCK-02.jpg"
+  },
+  {
+    "id": "festivals-2-4",
+    "title": "Singapore Theme Batik Painting Kit - Statue of Raffles",
+    "description": "Singapore Theme Batik Painting Kit - Choose From 12 Designs!. Kit photo and contents are linked below.",
+    "occasion": "Festivals",
+    "category": "Festivals",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 18,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-festivals2.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/singapore-theme-batik-painting-kit-choose-from-12-designs/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/BPCK-03.jpg"
+  },
+  {
+    "id": "valentine-1-1",
+    "title": "Mother's Day Buttons Heart Keychain",
+    "description": "Mother's Day Buttons Heart Keychain Pack of 5. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 19,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mothers-day-buttons-heart-keychain-pack-of-5/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/20/button-craft-mothers-day-keychain-01.jpg"
+  },
+  {
+    "id": "valentine-1-2",
+    "title": "Mother's Day Buttons Heart Keychain",
+    "description": "Mother's Day Buttons Heart Keychain Pack of 5. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 19,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine1.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mothers-day-buttons-heart-keychain-pack-of-5/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/20/button-craft-mothers-day-keychain-01.jpg"
+  },
+  {
+    "id": "valentine-1-3",
+    "title": "Mother's Day Buttons Heart Keychain",
+    "description": "Mother's Day Buttons Heart Keychain Pack of 5. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 19,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine1.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mothers-day-buttons-heart-keychain-pack-of-5/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/20/button-craft-mothers-day-keychain-01.jpg"
+  },
+  {
+    "id": "valentine-1-4",
+    "title": "Mother's Day Buttons Heart Keychain",
+    "description": "Mother's Day Buttons Heart Keychain Pack of 5. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 19,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine1.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mothers-day-buttons-heart-keychain-pack-of-5/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/20/button-craft-mothers-day-keychain-01.jpg"
+  },
+  {
+    "id": "valentine-2-1",
+    "title": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower — Design 1",
+    "description": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 20,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/foil-art-4-in-1-flower-board-kit-rose-daisy-heart-sunflower/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/foil-art-board-kit-flower-02_4fla-3q.jpg"
+  },
+  {
+    "id": "valentine-2-2",
+    "title": "Foil Art 4-in-1 Flower Board Kit - Rose",
+    "description": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 20,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine2.jpg",
+    "imagePosition": "top-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/foil-art-4-in-1-flower-board-kit-rose-daisy-heart-sunflower/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/foil-art-board-kit-flower-06_5227-l4.jpg"
+  },
+  {
+    "id": "valentine-2-3",
+    "title": "Foil Art 4-in-1 Flower Board Kit - Daisy",
+    "description": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 20,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine2.jpg",
+    "imagePosition": "bottom-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/foil-art-4-in-1-flower-board-kit-rose-daisy-heart-sunflower/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/foil-art-board-kit-flower-07_86xc-x1.jpg"
+  },
+  {
+    "id": "valentine-2-4",
+    "title": "Foil Art 4-in-1 Flower Board Kit -Heart",
+    "description": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower. Kit photo and contents are linked below.",
+    "occasion": "Valentine",
+    "category": "Valentine",
+    "difficulty": "Easy",
+    "time": "See source instructions",
+    "materials": [
+      {
+        "productId": 20,
+        "quantity": 1
+      }
+    ],
+    "imageAsset": "/images/craft-ideas-valentine2.jpg",
+    "imagePosition": "bottom-right",
+    "sourceUrl": "https://www.ckcreatives.com.sg/foil-art-4-in-1-flower-board-kit-rose-daisy-heart-sunflower/",
+    "variantImageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/foil-art-board-kit-flower-08_22ir-qf.jpg"
   }
 ]

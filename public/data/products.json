@@ -1,11 +1,295 @@
 [
-  { "id": 1, "name": "Evergreen Felt & Wooden Base Pack", "description": "Layered green felt sheets with small wooden bases for tabletop decorations.", "price": 8.5, "imagePosition": "top-left", "tags": ["felt", "green", "tree", "wood", "christmas"] },
-  { "id": 2, "name": "Mini Ornament Bead Set", "description": "Red and pearl-style beads to decorate handmade festive projects.", "price": 4.2, "imagePosition": "top-left", "tags": ["beads", "red", "pearl", "ornament", "christmas"] },
-  { "id": 3, "name": "Natural Jute Twine", "description": "A natural twine roll for wrapping, hanging and adding rustic details.", "price": 3.4, "imagePosition": "top-left", "tags": ["twine", "string", "jute", "christmas"] },
-  { "id": 4, "name": "Cardstock & Cutout Bundle", "description": "Cream and red cardstock with ready-to-layer paper shapes for greeting cards.", "price": 5.8, "imagePosition": "top-right", "tags": ["paper", "card", "cardstock", "greeting"] },
-  { "id": 5, "name": "Ribbon & Sticker Set", "description": "Festive ribbon and decorative stickers to finish cards and gift crafts.", "price": 3.9, "imagePosition": "top-right", "tags": ["ribbon", "sticker", "card", "decoration"] },
-  { "id": 6, "name": "Colorful Bead Assortment", "description": "A bright selection of smooth beads for keychains and small accessories.", "price": 5.2, "imagePosition": "bottom-left", "tags": ["beads", "keychain", "colour", "color"] },
-  { "id": 7, "name": "Key Ring & Elastic Cord Pack", "description": "Metal key rings and stretch cord to assemble your own beaded keychain.", "price": 3.6, "imagePosition": "bottom-left", "tags": ["keyring", "key ring", "cord", "keychain"] },
-  { "id": 8, "name": "Bright Felt Sheets & Floral Stems", "description": "Assorted felt colors and flexible green stems for handmade flowers.", "price": 7.4, "imagePosition": "bottom-right", "tags": ["felt", "flower", "floral", "stems"] },
-  { "id": 9, "name": "Flower Centers & Satin Ribbon", "description": "Decorative flower centers and soft ribbon for finishing a felt bouquet.", "price": 4.1, "imagePosition": "bottom-right", "tags": ["flower", "ribbon", "bouquet", "stamen"] }
+  {
+    "id": 1,
+    "name": "Evergreen Felt & Wooden Base Pack",
+    "description": "Layered green felt sheets with small wooden bases for tabletop decorations.",
+    "price": 8.5,
+    "imagePosition": "top-left",
+    "tags": [
+      "felt",
+      "green",
+      "tree",
+      "wood",
+      "christmas"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Mini Ornament Bead Set",
+    "description": "Red and pearl-style beads to decorate handmade festive projects.",
+    "price": 4.2,
+    "imagePosition": "top-left",
+    "tags": [
+      "beads",
+      "red",
+      "pearl",
+      "ornament",
+      "christmas"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Natural Jute Twine",
+    "description": "A natural twine roll for wrapping, hanging and adding rustic details.",
+    "price": 3.4,
+    "imagePosition": "top-left",
+    "tags": [
+      "twine",
+      "string",
+      "jute",
+      "christmas"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Cardstock & Cutout Bundle",
+    "description": "Cream and red cardstock with ready-to-layer paper shapes for greeting cards.",
+    "price": 5.8,
+    "imagePosition": "top-right",
+    "tags": [
+      "paper",
+      "card",
+      "cardstock",
+      "greeting"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Ribbon & Sticker Set",
+    "description": "Festive ribbon and decorative stickers to finish cards and gift crafts.",
+    "price": 3.9,
+    "imagePosition": "top-right",
+    "tags": [
+      "ribbon",
+      "sticker",
+      "card",
+      "decoration"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Colorful Bead Assortment",
+    "description": "A bright selection of smooth beads for keychains and small accessories.",
+    "price": 5.2,
+    "imagePosition": "bottom-left",
+    "tags": [
+      "beads",
+      "keychain",
+      "colour",
+      "color"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Key Ring & Elastic Cord Pack",
+    "description": "Metal key rings and stretch cord to assemble your own beaded keychain.",
+    "price": 3.6,
+    "imagePosition": "bottom-left",
+    "tags": [
+      "keyring",
+      "key ring",
+      "cord",
+      "keychain"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Bright Felt Sheets & Floral Stems",
+    "description": "Assorted felt colors and flexible green stems for handmade flowers.",
+    "price": 7.4,
+    "imagePosition": "bottom-right",
+    "tags": [
+      "felt",
+      "flower",
+      "floral",
+      "stems"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Flower Centers & Satin Ribbon",
+    "description": "Decorative flower centers and soft ribbon for finishing a felt bouquet.",
+    "price": 4.1,
+    "imagePosition": "bottom-right",
+    "tags": [
+      "flower",
+      "ribbon",
+      "bouquet",
+      "stamen"
+    ],
+    "imageAsset": "/images/craft-materials-christmas1.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Scratch Art Christmas Ornament Deco - 12 Magical Holiday Pals!",
+    "description": "Deck the Halls with Our Mega-Magical Christmas Scratch Art Ornaments!\nGet ready to make your tree the most dazzling one on the block! This super-fun 12-piece Scratch Art Christmas Ornament Deco turns tiny artists into holiday superstars – just scratch off the black layer and watch vibrant colourful rainbows explode underneath! Scratch away to reveal sparkling silvers, glittering golds, merry reds, and frosty blues! Hang them on the Christmas tree to display your masterpieces for all to admire!\nWhat’s hiding in this magical kit?\n12 ready-to-scratch festive characters: cheeky Penguin, prancing Reindeer, twinkly Angel, jingly Bells, frosty Snowman, yummy Gingerbread Man, jolly Santa, twinkling Tree, cosy Gingerbread House, surprise Present, colourful Stocking and a lush Wreath!\nEach ornament comes with its own ribbon – hang them up the moment the rainbow magic appears!\n6 merry scratch wand/",
+    "price": 6.5,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "christmas2",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-christmas2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/scratch-art-christmas-ornament-deco-12-magical-holiday-pals-en/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/scratch-art-christmas-ornament-deco-04_6wei-4g.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Felt Chinese New Year Fan Pack of 5 - Sakura",
+    "description": "Decorate and bring in the wind of good prosperity with a do-it-yourself felt Chinese New Year Sakura fan wall deco! Have fun assembling the fan base and felt base together, pasting felt stickers accordingly after! Tie up the hanging ribbon and lovely tassel for a final touch.\nPerfect for Chinese New Year craft lessons and Chinese cultural activities and events.\nContents:\n5 x Felt CNY Sakura base and stickers\n5 x Fan base\n5 x Ribbon\n5 x Tassel\n5 x Bead\n5 x Split Pin",
+    "price": 25.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "chinese new year",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-chinese-new-year1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-chinese-new-year-fan-pack-of-5-sakura/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/18/felt-cny-fan-sakura-04.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Felt Lunar New Year Lion Dance Decorative Art Stand - Choose From 5 Colours!",
+    "description": "BOOM! LION DANCE JUST WENT FULL RAINBOW EXPLOSION!\nGet ready for an epic ROAR of fun this Lunar New Year with our super-duper Felt Art Lion Dance Decorative Stand Kit – the wildest, most colourful crafting adventure inspired by ancient Chinese legend! Dive into fluffy felt magic as kids mix, match, and stick to build their very own fierce-but-cute lion dance head. Wiggle pieces into place to boost hand-eye coordination, dream up wild designs to supercharge visualisation skills, and let creativity go absolutely BONKERS! Pop it on the sturdy corrugated paper frame stand, and TA-DA! Your masterpiece becomes a show-stopping decoration ready to guard your home, prance on shelves, and scare away any bad luck with roars of giggles.\nPick your lion's superpower from FIVE awesome colours: groovy green, bubbly pink, sunny yellow, bold blue, or magical purple – each one bursting with luck-bringing v",
+    "price": 5.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "chinese new year",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-chinese-new-year2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/felt-lunar-new-year-lion-dance-decorative-art-stand-choose-from-5-colours/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/lion-dance-felt-art-stand-04_mcah-mm.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Rose Deco Stand Painting Kit - Love Rose / Blooming Rose",
+    "description": "Make a lasting reminder of your love and effection with our do-it-yourself Rose deco stand painting! Better than traditional flower gifting, it'll be a thoughtful and creative gesture that will be cherished for many years to come. Choose between Love Rose and Blooming Rose designs or get both to double the love! Kids will love painting and constructing this creative work for their loved ones! The kit packaging comes with everything ready while the loose packaging provides the necessary wooden materials.\nGreat for Mother's Day, Father's Day, Teacher's Day or Valentine's Day!\nContents:\n5 x Pre-cut wooden boards\n6 x 2.5ml Colour paint\n1 x White glue\n1 x Paint brush",
+    "price": 7.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "anniversary",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-anniversary1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/rose-deco-stand-painting-kit-love-rose-blooming-rose/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/wooden-rose-deco-stand-painting-kit-04_c5rg-62.jpg"
+  },
+  {
+    "id": 14,
+    "name": "Flower Deco Painting Kit - Tulip / Sunflower / Orchid / Hibiscus / Daisy",
+    "description": "Present loved ones a token of appreciation with our everlasting do-it-yourself craft - wooden Flower Deco painting! Passionately designed by our in-house artist, it comes in 5 of the most popular flower selection: the Tulip, Sunflower, Orchid, Hibiscus and Daisy! Better than traditional flower gifting, they are a thoughtful and creative gesture that will be cherished for many years to come. Kids will love painting and constructing this creative work for their loved ones! It could be for a mother, a father, a sister or a beloved teacher. The kit packaging comes with everything ready while the loose packaging provides the necessary wooden materials.\nGreat for Mother's Day, Father's Day, Teacher's Day or Valentine's Day!\nContents:\n4 x Pre-cut MDF board\n1 x Set of pre-cut felt shapes\n3 x Diamond bling\n6 x 2.5ml Colour paint\n1 x White glue\n1 x Paintbrush",
+    "price": 5.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "anniversary",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-anniversary2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/flower-deco-painting-kit-tulip-sunflower-orchid-hibiscus-daisy/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/flower-deco-painting-stand-kit-04_fdis-fg.jpg"
+  },
+  {
+    "id": 15,
+    "name": "3D Hari Raya Deco Stand Kit",
+    "description": "Embellish your festive home with paint-it-yourself Hari Raya decoration stands! Comes in 2 creative designs comprising of a Mosque and a Kampung House. They will be the centerpiece of family chats when displayed for all to see this coming Raya! The diamond beads also add a bling touch to the 3D effect.\nWe're sure everyone just can't wait to \"balik kampung\", catching up with family members and happily feasting. Selamat Hari Raya!\nPerfect for craft classes and lessons, parties, birthdays and events.\nContents:\n4 x Pre-cut MDF boards (2 for each design)\n1 x Pack of diamond beads\n8 x 2.5ml Colour paint\n1 x 5.5ml White glue\n1 x 5.5ml Varnish\n1 x Brush",
+    "price": 9.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "religious celebrations",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-religious-celebrations1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/3d-hari-raya-deco-stand-kit/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/19/3d-hari-raya-deco-stand-04d_2dfw-69.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Deepavali Wooden Keepsake - 6 Intricate Designs!",
+    "description": "Illuminate Your Deepavali With Our Intricate Deepavali Wooden Keepsake Kit!\nReady to transform your home into a radiant Deepavali celebration? Our 6-Piece Deepavali Wooden Keepsake Kit is a great way for kids to colour, create and hang sparkling masterpieces that shine brighter than a thousand diyas!\nColour them easily with KS colour paint or markers for vibrant, kid-friendly results!\nWhat’s In This Awesome Deepavali Keepsake Kit?\n6 Charming Festive Designs: Meet adorable Ganesha, glowing Light Lantern, elegant Lotus Lantern, vibrant Rangoli, sparkling Diya Lamp, and majestic Peacock – all pre-cut with outlines just begging for your colourful sparkle!\nHang-tastic Ornaments: Each ornament has a strong metal bead chain to dangle from branches, walls, or doorways like glowing lights welcoming guests for open house!\nWhy It’s Totally Deepavali-tastic!\nEasy-Peasy Art: Pre-drawn outlines mean e",
+    "price": 6.5,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "religious celebrations",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-religious-celebrations2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/deepavali-wooden-keepsake-6-intricate-designs/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/deepavali-wooden-keepsake-04_4epr-1b.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Mid-Autumn Felt Hanging Deco Kit - Moon Princess / Moon Rabbit",
+    "description": "Magical Moonlit Felt Hanging Deco – Moon Princess or Moon Rabbit!\nSparkle into the Mid-Autumn / Mooncake Festival with our DIY Felt Hanging Deco with LED light kit! Choose between the dazzling Moon Princess and the playful Moon Rabbit or collect them both! Crafted from soft pre-cut felt, this delightful kit lets kids create a glowing hanging decoration to be displayed in doorways, hallways or walls of rooms that catch the eye of many! The designs are a cheerful nod to the classic Moon Princess and Moon Rabbit of Chinese folklore, bringing sparkle and good fortune to your Mid-Autumn celebrations! The LED light around the felt creation makes the felt design details shine, turning the hanging decoration into a glowing work of art under this Harvest Moon.\nWhy You'll Love This Kit:\nPre-Cut Felt Pieces: Soft, colourful pre-cut felt shapes for the Moon Princess or Moon Rabbit design, ready to s",
+    "price": 5.5,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "festivals",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-festivals1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mid-autumn-felt-hanging-deco-kit-moon-princess-moon-rabbit/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/felt-mid-autumn-hanging-deco-04_ozbr-sg.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Singapore Theme Batik Painting Kit - Choose From 12 Designs!",
+    "description": "Churn out mini Batik artists right at home, this time with a delightful Singapore touch!\nKids will love mixing and painting with vibrant batik dyes and a brush, bringing to life beautiful pre-printed designs of Singapore’s favourite landmarks. Choose from iconic scenes like Jewel Changi Airport, the sparkling Marina Bay Sands, the majestic Merlion, lush Gardens by the Bay, lively Singapore Zoo, colourful shophouses, Sentosa attractions, and many more. Once their masterpiece is complete, simply frame it up and proudly hang it on the wall! A cheerful keepsake filled with their creativity and Singapore pride!\nThe easy process and wonderful results have made Batik painting one of our most popular crafts for years.\nEach 8\" x 8\" (21cm x 21cm) canvas comes pre-mounted on a sturdy cardboard frame that doubles as a handy elevated painting surface. The kit includes everything you need, just add a ",
+    "price": 6.5,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "festivals",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-festivals2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/singapore-theme-batik-painting-kit-choose-from-12-designs/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/23/batik-painting-kit-ck-04.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Mother's Day Buttons Heart Keychain Pack of 5",
+    "description": "Make your mummy feel loved with this Mother's Day Buttons Heart Keychain craft. Kids will be delighted to tinker with a variety of craft materials - felt, MDF wood, paper, foil, ribbon and colourful buttons! Enjoy arranging and sticking the materials together to form a loving gift for mums!\nPerfect for Mother's Day celebration, craft classes and lessons, parties and events.\nContent:\n5 x Set of heart-shaped MDF\n5 x Assorted colourful buttons\n5 x Foil paper\n5 x Pre-printed heart-shaped paper\n5 x Metal bead keyring\n5 x Ribbon\n1 x White glue",
+    "price": 10.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "valentine",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-valentine1.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/mothers-day-buttons-heart-keychain-pack-of-5/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/20/button-craft-mothers-day-keychain-04.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Foil Art 4-in-1 Flower Board Kit - Rose, Daisy, Heart, Sunflower",
+    "description": "Glimmer-rific Flower Foil Art Board Craft Kit Adventure!\nGet ready to bloom into a magical, shimmering world of flowers with this Flower Foil Art Board kit! This isn’t just any craft kit—it’s a vibrant gateway to a garden of colourful blossoms, perfect for kids (or kids at heart!) ages 3 and up. With four enchanting flower designs and 12 assorted holographic foil sheets, you’ll be creating sparkly masterpieces that’ll make rainbows jealous! No scissors, no mess—just peel, stick, trace, and poof! You’ve got a floral masterpiece that’ll make your friends’ eyes pop like sparkling petals. This kit is all about having a blast while making your hands super nimble and your patience stronger!\nThe Four Wonderful Flower Designs!\nEach sticker card features a unique flower that’s ready to shine. Here’s what you’ll be creating:\nRadiant Rose : Picture a stunning rose in full bloom, its petals swirling",
+    "price": 6.0,
+    "size": "See the size/details images on the linked product page.",
+    "tags": [
+      "valentine",
+      "craft kit"
+    ],
+    "imageAsset": "/images/craft-materials-valentine2.jpg",
+    "imagePosition": "top-left",
+    "sourceUrl": "https://www.ckcreatives.com.sg/foil-art-4-in-1-flower-board-kit-rose-daisy-heart-sunflower/",
+    "imageSourceUrl": "https://www.ckcreatives.com.sg/images/watermarked/3/detailed/22/foil-art-board-kit-flower-04_9c9v-la.jpg"
+  }
 ]
