@@ -5,6 +5,7 @@ import ImageTile from '../components/ImageTile.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { useCart } from '../state/CartStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 
 export default function CraftIdeasPage() {
   const [ideas, setIdeas] = useState([])
