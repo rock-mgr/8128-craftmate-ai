@@ -27,7 +27,9 @@ export default function ProductImage({ product, className, fallbackImage, fallba
   const fallback = fallbackImage || product?.fallbackImageUrl || product?.imageAsset || getProductFallbackImage(product)
   const position = ['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(fallbackPosition)
     ? fallbackPosition
-    : (['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(product?.imagePosition) ? product.imagePosition : 'top-left')
+    : (['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(product?.fallbackImagePosition)
+      ? product.fallbackImagePosition
+      : (['top-left', 'top-right', 'bottom-left', 'bottom-right'].includes(product?.imagePosition) ? product.imagePosition : 'top-left'))
 
   if (fallback) {
     return <ImageTile asset={fallback} position={position} alt={`${product?.name || 'Craft'} materials image`} className={className} />

@@ -3,9 +3,9 @@ import axios from 'axios'
 import { Link } from 'wouter'
 import ImageTile from '../components/ImageTile.jsx'
 import ProductCard from '../components/ProductCard.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import { useCart } from '../state/CartStore.jsx'
 import { useFlashMessage } from '../state/FlashMessageStore.jsx'
-import ProductImage from '../components/ProductImage.jsx'
 
 export default function CraftIdeasPage() {
   const [ideas, setIdeas] = useState([])

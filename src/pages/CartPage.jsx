@@ -38,7 +38,7 @@ export default function CartPage() {
     {cart.length === 0 ? <div className="empty-state"><h2>Your cart is empty</h2><p>Choose a craft idea or ask the AI planner to build a materials list.</p><a href="/" className="btn btn-dark rounded-pill px-4">Browse craft ideas</a></div> : <div className="cart-layout">
       <section className="cart-items">
         {cart.map(item => <article className="cart-line" key={item.cartKey || getCartItemKey(item)}>
-          <ProductImage product={item} className="cart-thumb" fallbackImage={item.fallbackImageUrl} />
+          <ProductImage product={item} className="cart-thumb" fallbackImage={item.fallbackImageUrl} fallbackPosition={item.fallbackImagePosition} />
           <div className="cart-line-copy"><h3>{item.name}</h3>{item.sizeDetails && <p>Size: {item.sizeDetails}</p>}<p>{item.description}</p>{item.productUrl && <a className="source-link" href={item.productUrl} target="_blank" rel="noreferrer">View product listing ↗</a>}<div className="quantity-control">
             <button type="button" onClick={() => modifyQuantity(item.cartKey || getCartItemKey(item), item.quantity - 1)} disabled={item.quantity <= 1} aria-label={'Decrease ' + item.name}>−</button>
             <span>{item.quantity}</span>

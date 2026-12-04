@@ -88,7 +88,10 @@ export default function PlannerPage() {
       const fallbackImageUrl = themeMaterialImages.length
         ? themeMaterialImages[index % themeMaterialImages.length]
         : undefined
-      addToCart({ ...item, fallbackImageUrl }, item.quantity)
+      const fallbackImagePosition = themeMaterialImages.length
+        ? MATERIAL_IMAGE_POSITIONS[index % MATERIAL_IMAGE_POSITIONS.length]
+        : undefined
+      addToCart({ ...item, fallbackImageUrl, fallbackImagePosition }, item.quantity)
     })
     if (selected.length) showMessage('AI-selected materials added to your cart.')
   }

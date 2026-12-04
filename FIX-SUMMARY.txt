@@ -5,6 +5,7 @@ This archive contains the full project source based on the current source ZIP su
 Included fixes:
 - Cart items are identified by normalized product name, preventing collisions between IDs from the home-page gallery and MariaDB catalogue.
 - Gallery, planner, and cart cards use bundled local craft artwork, avoiding broken external image links.
+- The craft ideas page imports the shared product image component, preventing a runtime render crash after the initial page load.
 - Order requests match existing catalogue products by name and save gallery products that are not yet in MariaDB using the existing products table schema.
 - The current cart quantity, remove-item, orders, planner, n8n chat, and other app files are included from the supplied project source.
 
