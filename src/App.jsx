@@ -5,6 +5,7 @@ import CraftIdeasPage from './pages/CraftIdeasPage.jsx'
 import PlannerPage from './pages/PlannerPage.jsx'
 import CartPage from './pages/CartPage.jsx'
 import OrdersPage from './pages/OrdersPage.jsx'
+import CustomerChat from './components/CustomerChat.jsx'
 
 export default function App() {
   return <>
@@ -20,5 +21,6 @@ export default function App() {
       </Switch>
     </main>
     <footer className="site-footer">CraftMate <span>·</span> Small ideas, made by hand.</footer>
+    <CustomerChat />
   </>
 }

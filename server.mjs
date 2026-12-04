@@ -1,8 +1,8 @@
 import 'dotenv/config'
 import express from 'express'
+import { isIP } from 'node:net'
 import { GoogleGenAI } from '@google/genai'
 import { createOrder, deleteOrder, getAllOrders, updateOrder } from './backend/orderServices.js'
-import { getAllProducts } from './backend/productServices.js'
 
 const app = express()
 const port = process.env.PORT || 3001
@@ -12,26 +12,6 @@ app.use(express.json({ limit: '10kb' }))
 const allowedColors = ['Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Purple', 'Pastel', 'Natural']
 const allowedOccasions = ['Anniversary', 'New Year', 'Christmas', 'Religious celebration']
 const allowedThemes = ['Sports', 'Music', 'Film & entertainment', 'Nature', 'Home décor']
-
-const ignoredMatchWords = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'small', 'make', 'want', 'like', 'from', 'into', 'some', 'have', 'craft', 'material', 'materials', 'set', 'pack'])
-
-function matchingWords(value) {
-  return String(value || '').toLowerCase().split(/[^a-z0-9]+/)
-    .filter(word => word.length > 2 && !ignoredMatchWords.has(word))
-}
-
-function findCatalogMatch(material, products) {
-  const requestedWords = new Set(matchingWords([material.name, ...(material.tags || [])].join(' ')))
-  if (!requestedWords.size) return null
-  const rankedProducts = products.map(product => {
-    const productWords = new Set(matchingWords([product.name, ...(product.tags || [])].join(' ')))
-    const sharedWords = [...requestedWords].filter(word => productWords.has(word))
-    const exactName = String(material.name || '').trim().toLowerCase() === product.name.trim().toLowerCase()
-    return { product, score: sharedWords.length, exactName }
-  }).sort((a, b) => Number(b.exactName) - Number(a.exactName) || b.score - a.score)
-  const best = rankedProducts[0]
-  return best && (best.exactName || best.score >= 2) ? best.product : null
-}
 
 function readJsonOutput(outputText) {
   const text = String(outputText || '').trim()
@@ -46,42 +26,139 @@ function readJsonOutput(outputText) {
   }
 }
 
-function createPlanForDisplay(plan, products) {
-  const seenNames = new Set()
-  const seenProductIds = new Set()
-  const materials = (Array.isArray(plan.materials) ? plan.materials : []).slice(0, 10).flatMap((item, index) => {
-    if (!item || typeof item !== 'object') return []
-    const name = String(item.name || '').trim().slice(0, 160)
-    const normalizedName = name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
-    if (!name || seenNames.has(normalizedName)) return []
-    seenNames.add(normalizedName)
-    const product = findCatalogMatch(item, products)
-    const quantity = Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1)))
-    const tags = Array.isArray(item.tags) ? item.tags.map(tag => String(tag).trim().slice(0, 40)).filter(Boolean).slice(0, 8) : []
-    const reason = String(item.reason || 'Suggested for this project.').slice(0, 300)
-    if (product) {
-      if (seenProductIds.has(product.id)) return []
-      seenProductIds.add(product.id)
-      return [{ ...product, quantity, reason, catalogueStatus: 'existing' }]
+function getCitedUrls(interaction) {
+  const urls = new Set()
+  for (const step of interaction?.steps || []) {
+    if (step.type !== 'model_output') continue
+    for (const block of step.content || []) {
+      for (const annotation of block.annotations || []) {
+        if (annotation.type === 'url_citation' && annotation.url) urls.add(annotation.url)
+      }
     }
-    const estimatedPrice = Number(item.estimated_price)
-    return [{
-      id: `suggested-${index}-${normalizedName.replace(/\s+/g, '-')}`,
-      name,
-      description: String(item.description || 'AI-suggested material for this project.').slice(0, 1000),
-      price: Number.isFinite(estimatedPrice) && estimatedPrice >= 0.01 && estimatedPrice <= 500 ? Math.round(estimatedPrice * 100) / 100 : 1,
-      imagePosition: 'center',
-      tags,
-      quantity,
-      reason,
-      catalogueStatus: 'new',
-    }]
+  }
+  return urls
+}
+
+function isSafeProductUrl(value) {
+  try {
+    const url = new URL(value)
+    const hostname = url.hostname.replace(/^\[|\]$/g, '')
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      !hostname.includes('localhost') && !hostname.endsWith('.local') && isIP(hostname) === 0
+  } catch {
+    return false
+  }
+}
+
+function flattenJsonLd(value, results = []) {
+  if (Array.isArray(value)) value.forEach(item => flattenJsonLd(item, results))
+  else if (value && typeof value === 'object') {
+    results.push(value)
+    if (value['@graph']) flattenJsonLd(value['@graph'], results)
+    if (value.mainEntity) flattenJsonLd(value.mainEntity, results)
+  }
+  return results
+}
+
+function getProductDetails(html, pageUrl) {
+  const scripts = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+  let products = []
+  for (const script of scripts) {
+    try {
+      products = products.concat(flattenJsonLd(JSON.parse(script[1])))
+    } catch {
+      // Ignore malformed JSON-LD and inspect other product blocks.
+    }
+  }
+  const product = products.find(value => {
+    const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']]
+    return types.some(type => String(type).toLowerCase() === 'product')
   })
+  if (!product) return null
+
+  const offers = Array.isArray(product.offers) ? product.offers : [product.offers || {}]
+  const offer = offers.find(value => String(value.priceCurrency || '').toUpperCase() === 'SGD' && Number(value.price) > 0) || offers[0]
+  const imageValue = Array.isArray(product.image) ? product.image[0] : product.image
+  const imageUrl = typeof imageValue === 'string' ? imageValue : imageValue?.url || imageValue?.contentUrl || ''
+  const properties = Array.isArray(product.additionalProperty) ? product.additionalProperty : []
+  const sizeProperty = properties.find(value => /size|dimension|quantity|volume|weight|pack/i.test(String(value.name || '')))
+  const sizeValue = sizeProperty?.value?.value ?? sizeProperty?.value?.name ?? sizeProperty?.value
+  const size = String(product.size || sizeValue || '').trim()
+  const price = Number(offer.price ?? product.price)
+  const currency = String(offer.priceCurrency || product.priceCurrency || '').toUpperCase()
+  const name = String(product.name || '').trim()
+  const description = String(product.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+  let absoluteImage = ''
+  try {
+    if (imageUrl) absoluteImage = new URL(imageUrl, pageUrl).toString()
+  } catch {
+    return null
+  }
+  if (!name || !description || !size || !absoluteImage || !Number.isFinite(price) || price <= 0 || currency !== 'SGD' || !isSafeProductUrl(absoluteImage)) return null
+
+  const seller = typeof offer.seller === 'string' ? offer.seller : offer.seller?.name
+  return {
+    name: name.slice(0, 160),
+    description: description.slice(0, 1000),
+    sizeDetails: size.slice(0, 200),
+    price: Math.round(price * 100) / 100,
+    currency,
+    imageUrl: absoluteImage,
+    productUrl: pageUrl,
+    sourceName: String(seller || new URL(pageUrl).hostname).slice(0, 160),
+    availability: String(offer.availability || '').split('/').pop().slice(0, 120),
+  }
+}
+
+async function readProductPage(url) {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 6000)
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal,
+      redirect: 'follow',
+      headers: { 'User-Agent': 'CraftMate/1.0 product detail lookup' },
+    })
+    if (!response.ok) return null
+    const html = await response.text()
+    if (html.length > 2_000_000) return null
+    const finalUrl = response.url
+    if (!isSafeProductUrl(finalUrl)) return null
+    return getProductDetails(html, finalUrl)
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timeout)
+  }
+}
+
+async function createSourcedPlan(plan, citedUrls) {
+  const materials = []
+  const seenUrls = new Set()
+  const candidates = Array.isArray(plan.materials) ? plan.materials.slice(0, 10) : []
+  for (const item of candidates) {
+    if (!item || typeof item !== 'object') continue
+    const productUrl = String(item.product_url || '').trim()
+    if (!citedUrls.has(productUrl) || !isSafeProductUrl(productUrl) || seenUrls.has(productUrl)) continue
+    seenUrls.add(productUrl)
+    const product = await readProductPage(productUrl)
+    if (!product) continue
+    const quantity = Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1)))
+    materials.push({
+      ...product,
+      id: `sourced-${materials.length + 1}`,
+      quantity,
+      reason: String(item.reason || 'Recommended for this craft.').slice(0, 300),
+      catalogueStatus: 'new',
+      tags: Array.isArray(item.tags) ? item.tags.map(tag => String(tag).slice(0, 40)).slice(0, 8) : [],
+    })
+  }
   return {
     title: String(plan.title || 'Your craft idea'),
-    description: String(plan.description || 'A handmade project planned from your request.'),
+    description: String(plan.description || 'A craft plan based on your request.'),
     steps: Array.isArray(plan.steps) ? plan.steps.slice(0, 5).map(String) : [],
     materials,
+    message: materials.length ? '' : 'No matching product listings with a photo, size, description, and SGD price were found. Try adjusting your request.',
   }
 }
 
@@ -138,6 +215,55 @@ app.delete('/api/orders/:id', async (request, response) => {
   }
 })
 
+app.post('/api/chat', async (request, response) => {
+  const message = typeof request.body?.message === 'string' ? request.body.message.trim() : ''
+  const sessionId = typeof request.body?.sessionId === 'string' ? request.body.sessionId : ''
+  if (!message || message.length > 500) {
+    return response.status(400).json({ message: 'Enter a message of 1 to 500 characters.' })
+  }
+  if (!/^[\w-]{1,100}$/.test(sessionId)) {
+    return response.status(400).json({ message: 'The chat session is invalid. Refresh the page and try again.' })
+  }
+  if (!process.env.N8N_CHAT_WEBHOOK_URL) {
+    return response.status(503).json({ message: 'The CraftMate chat webhook is not configured yet.' })
+  }
+
+  let webhookUrl
+  try {
+    webhookUrl = new URL(process.env.N8N_CHAT_WEBHOOK_URL)
+    if (!['http:', 'https:'].includes(webhookUrl.protocol)) throw new Error('Unsupported webhook protocol')
+  } catch {
+    return response.status(503).json({ message: 'The CraftMate chat webhook URL is invalid. Check the server environment.' })
+  }
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 45000)
+  try {
+    const webhookResponse = await fetch(webhookUrl, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ chatInput: message, sessionId }),
+    })
+    const responseText = await webhookResponse.text()
+    if (!webhookResponse.ok) throw new Error(`n8n returned HTTP ${webhookResponse.status}`)
+
+    let payload = responseText
+    try { payload = JSON.parse(responseText) } catch { /* Allow a plain-text webhook response. */ }
+    if (Array.isArray(payload)) payload = payload[0] || {}
+    const reply = typeof payload === 'string'
+      ? payload
+      : payload?.reply || payload?.output || payload?.text || payload?.response
+    if (typeof reply !== 'string' || !reply.trim()) throw new Error('n8n returned no reply text')
+    response.json({ reply: reply.trim().slice(0, 4000) })
+  } catch (error) {
+    console.error('CraftMate n8n chat request failed:', error.message)
+    response.status(502).json({ message: 'The CraftMate chat service could not respond. Check the n8n workflow and try again.' })
+  } finally {
+    clearTimeout(timeout)
+  }
+})
+
 app.post('/api/agent/recommend', async (request, response) => {
   const { idea, color, occasion, theme } = request.body || {}
   const craftIdea = typeof idea === 'string' ? idea.trim() : ''
@@ -163,28 +289,25 @@ app.post('/api/agent/recommend', async (request, response) => {
 
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
-    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
+    const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
     const prompt = [
-      'You are CraftMate, a practical craft-planning assistant.',
-      'The customer request is: ' + craftRequest,
-      'Use your broad craft knowledge to interpret the request and invent a relevant craft project. The existing shop catalogue is small; do not limit ideas or materials to it, and do not default to Christmas or greeting cards unless the request points there.',
-      'Combine the free-text idea with whichever optional selections are provided. Any selection can be blank. If the request is unusual or underspecified, make a reasonable creative interpretation and explain it in the description.',
-      'When the request is only a colour, occasion, or theme, treat that selection as the main direction and choose a familiar, accessible craft idea that clearly fits it. Do not turn a simple colour request into a narrow specialist technique unless the user asks for that technique.',
-      color ? `The selected colour is ${color}. Make it the dominant visual colour of the finished project and its decorative materials. Use clear, white, natural, or neutral supporting materials when useful; avoid prominent materials in unrelated colours unless they are necessary and explain why.` : '',
-      'Generate a useful bill of materials from general craft knowledge. Include real individual materials and tools that fit the project, rather than only pre-bundled kits. Include enough variety for a complete beginner project, up to 10 distinct items. Do not add unrelated filler.',
-      'For each material include a short name, a practical description, a positive whole-number quantity, an approximate unit price in SGD, useful tags, and a short reason it is needed. Prices are rough planning estimates, not live shop quotes.',
-      'There is no on-hand stock and no payment. Materials are sourced after a reservation request.',
-      'Return exactly one valid JSON object with double-quoted property names and no Markdown, comments, or trailing commas. Use this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"name":"...","description":"...","quantity":1,"estimated_price":2.5,"tags":["..."],"reason":"..."}]}.',
-      'Return 4 to 10 materials where appropriate. Keep steps practical and beginner-friendly. Do not claim that a suggested material is already in the shop catalogue.',
+      'You are CraftMate, helping a customer find real craft products for a finished project.',
+      'Customer brief: ' + craftRequest,
+      'Search the live web for specific product listing pages from Singapore sellers that match the customer brief and together can be used to make the requested finished item.',
+      'The selected colour, occasion, theme, and any text are important relevance criteria. Keep suggested products visibly and practically relevant to all supplied criteria. Do not substitute a different colour or occasion.',
+      'Create one short project title, a brief explanation, and practical steps based on products you actually found. Suggest up to 8 distinct products. Each product_url must be a real product detail page found by Google Search, not a category page, article, or invented URL.',
+      'Do not invent product names, prices, sizes, descriptions, images, sellers, or URLs. The application will retrieve those details from each cited product page and will omit any page without a real photo, size/specification, description, and price in SGD.',
+      'Return one valid JSON object only, with this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"product_url":"https://...","quantity":1,"reason":"Why this real listing is useful","tags":["..." ]}]}.',
+      'Use only product URLs supported by Google Search citations in your response. Return fewer products rather than filling the list with weak or unrelated matches.',
     ].join('\n')
     const interaction = await ai.interactions.create({
       model,
       store: false,
       input: [{ type: 'user_input', content: [{ type: 'text', text: prompt }] }],
+      tools: [{ type: 'google_search' }],
     })
     const plan = readJsonOutput(interaction?.output_text)
-    const products = await getAllProducts()
-    response.json(createPlanForDisplay(plan, products))
+    response.json(await createSourcedPlan(plan, getCitedUrls(interaction)))
   } catch (error) {
     console.error('CraftMate agent request failed:', error.message)
     response.status(502).json({ message: 'The AI agent could not create a materials plan. Please try again.' })
