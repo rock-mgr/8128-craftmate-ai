@@ -153,3 +153,47 @@ h1 em, .hero-copy h1 em, .content-page h1 em, .planner-intro h1 em { color: #b37
 .order-item-edit-actions .order-item-remove { width: auto; margin-left: .35rem; padding: 0 .45rem; border: 0; border-radius: 0; color: #9b5a4a; background: transparent; text-decoration: underline; }
 .add-order-item-row { display: flex; gap: .55rem; margin: .8rem 0; }
 .add-order-item-row .form-select { min-width: 0; border-color: #ded8cc; border-radius: 10px; color: #303b32; }
+
+/* Craft idea occasion filters */
+.occasion-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 0 0 1.6rem;
+}
+
+.occasion-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .55rem 1rem;
+  border: 1px solid #ddd8cc;
+  border-radius: 999px;
+  color: #566454;
+  background: #fffdfa;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.occasion-filter:hover:not(.occasion-filter-active) {
+  border-color: #9bad99;
+  color: #315642;
+  background: #edf1e9;
+  transform: translateY(-1px);
+}
+
+.occasion-filter-active {
+  border-color: #355b46;
+  color: #fff;
+  background: #355b46;
+  box-shadow: 0 4px 12px rgba(53, 91, 70, .16);
+}
+
+.occasion-filter:focus-visible {
+  outline: 3px solid rgba(85, 118, 91, .3);
+  outline-offset: 3px;
+}
