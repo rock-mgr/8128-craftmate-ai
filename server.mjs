@@ -7,7 +7,16 @@ import { createOrder, deleteOrder, getAllOrders, updateOrder } from './backend/o
 const app = express()
 const port = process.env.PORT || 3001
 
-app.use(express.json({ limit: '10kb' }))
+app.use(express.json({ limit: '100kb' }))
+app.use((error, request, response, next) => {
+  if (error?.type === 'entity.too.large') {
+    return response.status(413).json({ message: 'The request is too large. Reduce the number of materials or shorten the project notes.' })
+  }
+  if (error instanceof SyntaxError && error.status === 400 && Object.hasOwn(error, 'body')) {
+    return response.status(400).json({ message: 'The request body is invalid JSON. Please try again.' })
+  }
+  next(error)
+})
 
 const allowedColors = ['Red', 'Blue', 'Green', 'Yellow', 'Pink', 'Purple', 'Pastel', 'Natural']
 const allowedOccasions = ['Anniversary', 'New Year', 'Christmas', 'Religious celebration']
