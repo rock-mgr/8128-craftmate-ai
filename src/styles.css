@@ -197,3 +197,137 @@ h1 em, .hero-copy h1 em, .content-page h1 em, .planner-intro h1 em { color: #b37
   outline: 3px solid rgba(85, 118, 91, .3);
   outline-offset: 3px;
 }
+
+/* Craft idea materials modal */
+.materials-modal-backdrop {
+  position: fixed;
+  z-index: 1070;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.65rem, 3vw, 2rem);
+  overflow-y: auto;
+  background: rgba(31, 39, 32, .58);
+}
+
+.materials-modal {
+  width: min(1080px, 100%);
+  max-height: min(90vh, 900px);
+  max-height: min(90dvh, 900px);
+  padding: clamp(1.2rem, 3vw, 2.3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #e7e1d6;
+  border-radius: 20px;
+  background: #fffdfa;
+  box-shadow: 0 24px 80px rgba(20, 28, 21, .28);
+}
+
+.materials-modal:focus {
+  outline: none;
+}
+
+.materials-modal .materials-heading {
+  margin-bottom: 1.5rem;
+}
+
+.materials-modal .materials-heading h2 {
+  max-width: 900px;
+}
+
+.materials-modal .btn-close {
+  flex: none;
+  margin: .25rem;
+}
+
+@media (max-width: 767px) {
+  .materials-modal-backdrop {
+    align-items: flex-start;
+    padding: .5rem;
+  }
+
+  .materials-modal {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    padding: 1.1rem;
+    border-radius: 15px;
+  }
+}
+
+/* Fit product photos inside material cards */
+.product-photo-real,
+.product-photo-sheet {
+  display: block;
+  width: 100%;
+  height: 190px;
+  padding: .5rem;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* Keep the modal title and close button visible while scrolling */
+.materials-modal .materials-heading {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: .6rem 0 .9rem;
+  margin-bottom: 1rem;
+  background: #fffdfa;
+}
+
+
+/* Keep only the close control pinned while modal content scrolls */
+.materials-modal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.75rem;
+  margin-bottom: .5rem;
+  background: #fffdfa;
+}
+
+.materials-modal .materials-heading {
+  position: static;
+  top: auto;
+  z-index: auto;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  background: transparent;
+}
+
+
+/* Keep the close control outside the modal's scrollable content */
+.materials-modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.materials-modal-topbar {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.75rem;
+  margin: 0;
+  background: #fffdfa;
+}
+
+.materials-modal-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.materials-modal .materials-heading {
+  position: static;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  background: transparent;
+}

@@ -1,0 +1,13 @@
+CraftMate complete project update
+
+This archive contains the full project source based on the current source ZIP supplied by the project owner.
+
+Included fixes:
+- Cart items are identified by normalized product name, preventing collisions between IDs from the home-page gallery and MariaDB catalogue.
+- Gallery, planner, and cart cards use bundled local craft artwork, avoiding broken external image links.
+- Order requests match existing catalogue products by name and save gallery products that are not yet in MariaDB using the existing products table schema.
+- The current cart quantity, remove-item, orders, planner, n8n chat, and other app files are included from the supplied project source.
+
+The archive intentionally excludes .env, node_modules, and .git. Keep the existing .env in the Codespace. The existing backup-before-n8n-chat folder is retained.
+
+No Gemini request is made by this update package.

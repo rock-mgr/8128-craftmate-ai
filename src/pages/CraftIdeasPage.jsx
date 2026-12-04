@@ -110,7 +110,7 @@ export default function CraftIdeasPage() {
         <Link href="/planner" className="btn btn-dark btn-lg rounded-pill px-4">Plan a craft with AI <span aria-hidden="true">↗</span></Link>
       </div>
       <div className="hero-art-wrap">
-        <ImageTile asset="/images/craft-ideas-christmas1.png" position="top-left" alt="Handmade felt Christmas tree" className="hero-art" />
+        <ImageTile asset="/images/craft-ideas-christmas1.jpg" position="top-left" alt="Handmade felt Christmas tree" className="hero-art" />
         <div className="hero-stamp">Made<br />by you</div>
       </div>
     </section>
@@ -141,9 +141,12 @@ export default function CraftIdeasPage() {
             aria-expanded={selectedIdea?.id === idea.id}
             aria-controls={selectedIdea?.id === idea.id ? 'craft-idea-materials-dialog' : undefined}
           >
-            {idea.imageUrl
-              ? <img src={idea.imageUrl} alt={idea.title} className="idea-photo" />
-              : <ImageTile asset={idea.imageAsset || "/images/craft-ideas-christmas1.png"} position={idea.imagePosition || "top-left"} alt={idea.title} className="idea-photo" />}
+            <ProductImage
+              product={{ ...idea, name: idea.title }}
+              className="idea-photo"
+              fallbackImage={idea.imageAsset || "/images/craft-ideas-christmas1.jpg"}
+              fallbackPosition={idea.imagePosition}
+            />
             <span className="idea-card-copy">
               <span className="idea-category">{idea.category}</span>
               <span className="idea-title">{idea.title}</span>
@@ -171,9 +174,12 @@ export default function CraftIdeasPage() {
         tabIndex={-1}
         ref={materialsDialogRef}
       >
+        <div className="materials-modal-topbar">
+          <button type="button" className="btn-close" aria-label="Close project details" onClick={() => setSelectedIdea(null)} />
+        </div>
+        <div className="materials-modal-content">
         <div className="materials-heading">
           <div><p className="eyebrow">PROJECT INSPIRATION</p><h2 id="craft-idea-materials-title">{selectedIdea.title}</h2><p id="craft-idea-materials-description">{selectedIdea.description}</p><p className="catalogue-note">The linked kit is the product shown for this project. Check its source listing for current contents, size and availability.</p></div>
-          <button type="button" className="btn-close" aria-label="Close project details" onClick={() => setSelectedIdea(null)} />
         </div>
         <div className="row g-3">
           {selectedIdea.materials.map(material => {
@@ -185,6 +191,7 @@ export default function CraftIdeasPage() {
           })}
         </div>
         <button type="button" className="btn btn-dark rounded-pill px-4 mt-4" onClick={addSelectedMaterials}>Add selected materials to cart</button>
+        </div>
       </section>
     </div>}
   </>

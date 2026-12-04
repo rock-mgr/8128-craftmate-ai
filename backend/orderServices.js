@@ -39,6 +39,12 @@ function formatOrders(rows) {
         description: row.description,
         price: Number(row.unit_price),
         imagePosition: row.image_position,
+        imageUrl: row.image_url || '',
+        productUrl: row.product_url || '',
+        sizeDetails: row.size_details || '',
+        sourceName: row.source_name || '',
+        currency: row.currency || 'SGD',
+        availability: row.availability || '',
         tags: parseTags(row.tags),
         quantity: Number(row.quantity),
       })
@@ -71,8 +77,12 @@ async function prepareItems(connection, items) {
   }
 
   const productsByNormalizedName = new Map()
-  const [catalogueRows] = await connection.execute('SELECT id, name, price FROM products')
+  const productsById = new Map()
+  const [catalogueRows] = await connection.execute(
+    'SELECT id, name, description, price, image_position, tags FROM products',
+  )
   for (const product of catalogueRows) {
+    productsById.set(Number(product.id), product)
     productsByNormalizedName.set(normalizeProductName(product.name), product)
   }
 
@@ -83,36 +93,57 @@ async function prepareItems(connection, items) {
       throw serviceError('Each material needs a quantity from 1 to 20.', 400)
     }
 
-    let product
-    if (item.catalogueStatus === 'new') {
-      const name = String(item.name || '').trim().slice(0, 160)
-      const normalizedName = normalizeProductName(name)
-      if (!name || !normalizedName) throw serviceError('A suggested material needs a name.', 400)
-      product = productsByNormalizedName.get(normalizedName)
-      if (!product) {
-        const description = String(item.description || 'AI-suggested material for a craft project.').trim().slice(0, 1000)
-        const price = Number(item.price ?? item.estimated_price)
-        if (!Number.isFinite(price) || price < 0.01 || price > 500) {
-          throw serviceError('Each new material needs an estimated price from $0.01 to $500.', 400)
-        }
-        const tags = Array.isArray(item.tags)
-          ? item.tags.map(tag => String(tag).trim().slice(0, 40)).filter(Boolean).slice(0, 8)
-          : []
-        const [result] = await connection.execute(
-          'INSERT INTO products (name, description, price, image_position, tags) VALUES (?, ?, ?, ?, ?)',
-          [name, description || 'AI-suggested material for a craft project.', Math.round(price * 100) / 100, 'center', JSON.stringify(tags)],
-        )
-        product = { id: result.insertId, name, price }
-        productsByNormalizedName.set(normalizedName, product)
+    const name = String(item.name || '').trim().slice(0, 160)
+    const normalizedName = normalizeProductName(name)
+    const submittedId = Number(item.product_id ?? item.id)
+    if (!name || !normalizedName) {
+      throw serviceError('A selected material needs a product name.', 400)
+    }
+
+    // The home-page gallery uses IDs from its JSON file, while orders use
+    // MariaDB IDs. Resolve by name first so an overlapping ID cannot point to
+    // a different product in the database.
+    let product = productsByNormalizedName.get(normalizedName)
+    if (!product && Number.isInteger(submittedId) && submittedId > 0) {
+      const productById = productsById.get(submittedId)
+      if (productById && normalizeProductName(productById.name) === normalizedName) {
+        product = productById
       }
-    } else {
-      const productId = Number(item.product_id ?? item.id)
-      if (!Number.isInteger(productId) || productId < 1) {
-        throw serviceError('One or more selected materials are not in the catalogue.', 400)
+    }
+
+    // The home-page gallery and MariaDB each have their own numeric IDs.
+    // A gallery item not yet in MariaDB is saved by its name and details;
+    // it does not need a supplier link to become a valid order item.
+    if (!product) {
+      const description = String(item.description || '').trim().slice(0, 1000)
+      const price = Number(item.price)
+      const currency = String(item.currency || 'SGD').toUpperCase()
+      if (!description) throw serviceError(`“${name}” is missing its material description.`, 400)
+      if (!Number.isFinite(price) || price < 0.01 || price > 500 || currency !== 'SGD') {
+        throw serviceError(`“${name}” needs a valid SGD catalogue price before it can be ordered.`, 400)
       }
-      const [rows] = await connection.execute('SELECT id, name, price FROM products WHERE id = ?', [productId])
-      product = rows[0]
-      if (!product) throw serviceError('One or more selected materials are not in the catalogue.', 400)
+      const tags = Array.isArray(item.tags)
+        ? item.tags.map(tag => String(tag).trim().slice(0, 40)).filter(Boolean).slice(0, 8)
+        : []
+      const imagePosition = ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'center'].includes(item.imagePosition)
+        ? item.imagePosition
+        : 'center'
+      const [result] = await connection.execute(
+        `INSERT INTO products
+           (name, description, price, image_position, tags)
+         VALUES (?, ?, ?, ?, ?)`,
+        [name, description, Math.round(price * 100) / 100, imagePosition, JSON.stringify(tags)],
+      )
+      product = {
+        id: result.insertId,
+        name,
+        description,
+        price: Math.round(price * 100) / 100,
+        image_position: imagePosition,
+        tags,
+      }
+      productsByNormalizedName.set(normalizedName, product)
+      productsById.set(Number(result.insertId), product)
     }
 
     const productId = Number(product.id)
@@ -148,7 +179,7 @@ export async function getAllOrders() {
 
 /**
  * Saves a material request and its items as one database transaction.
- * @param {{customerName: string, notes?: string, items: Array<{product_id?: number, id?: number|string, name?: string, description?: string, price?: number, tags?: string[], catalogueStatus?: string, quantity: number}>}} orderDetails
+ * @param {{customerName: string, notes?: string, items: Array<{product_id?: number, id?: number|string, name?: string, description?: string, price?: number, currency?: string, imageUrl?: string, productUrl?: string, sizeDetails?: string, sourceName?: string, availability?: string, tags?: string[], catalogueStatus?: string, quantity: number}>}} orderDetails
  * @returns {Promise<object>} The saved order with its database ID and catalogue items.
  */
 export async function createOrder(orderDetails) {

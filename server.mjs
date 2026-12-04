@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import express from 'express'
-import { isIP } from 'node:net'
 import { GoogleGenAI } from '@google/genai'
+import { getAllProducts } from './backend/productServices.js'
 import { createOrder, deleteOrder, getAllOrders, updateOrder } from './backend/orderServices.js'
 
 const app = express()
@@ -26,139 +26,29 @@ function readJsonOutput(outputText) {
   }
 }
 
-function getCitedUrls(interaction) {
-  const urls = new Set()
-  for (const step of interaction?.steps || []) {
-    if (step.type !== 'model_output') continue
-    for (const block of step.content || []) {
-      for (const annotation of block.annotations || []) {
-        if (annotation.type === 'url_citation' && annotation.url) urls.add(annotation.url)
-      }
-    }
-  }
-  return urls
-}
-
-function isSafeProductUrl(value) {
-  try {
-    const url = new URL(value)
-    const hostname = url.hostname.replace(/^\[|\]$/g, '')
-    return url.protocol === 'https:' && !url.username && !url.password &&
-      !hostname.includes('localhost') && !hostname.endsWith('.local') && isIP(hostname) === 0
-  } catch {
-    return false
-  }
-}
-
-function flattenJsonLd(value, results = []) {
-  if (Array.isArray(value)) value.forEach(item => flattenJsonLd(item, results))
-  else if (value && typeof value === 'object') {
-    results.push(value)
-    if (value['@graph']) flattenJsonLd(value['@graph'], results)
-    if (value.mainEntity) flattenJsonLd(value.mainEntity, results)
-  }
-  return results
-}
-
-function getProductDetails(html, pageUrl) {
-  const scripts = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
-  let products = []
-  for (const script of scripts) {
-    try {
-      products = products.concat(flattenJsonLd(JSON.parse(script[1])))
-    } catch {
-      // Ignore malformed JSON-LD and inspect other product blocks.
-    }
-  }
-  const product = products.find(value => {
-    const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']]
-    return types.some(type => String(type).toLowerCase() === 'product')
-  })
-  if (!product) return null
-
-  const offers = Array.isArray(product.offers) ? product.offers : [product.offers || {}]
-  const offer = offers.find(value => String(value.priceCurrency || '').toUpperCase() === 'SGD' && Number(value.price) > 0) || offers[0]
-  const imageValue = Array.isArray(product.image) ? product.image[0] : product.image
-  const imageUrl = typeof imageValue === 'string' ? imageValue : imageValue?.url || imageValue?.contentUrl || ''
-  const properties = Array.isArray(product.additionalProperty) ? product.additionalProperty : []
-  const sizeProperty = properties.find(value => /size|dimension|quantity|volume|weight|pack/i.test(String(value.name || '')))
-  const sizeValue = sizeProperty?.value?.value ?? sizeProperty?.value?.name ?? sizeProperty?.value
-  const size = String(product.size || sizeValue || '').trim()
-  const price = Number(offer.price ?? product.price)
-  const currency = String(offer.priceCurrency || product.priceCurrency || '').toUpperCase()
-  const name = String(product.name || '').trim()
-  const description = String(product.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
-  let absoluteImage = ''
-  try {
-    if (imageUrl) absoluteImage = new URL(imageUrl, pageUrl).toString()
-  } catch {
-    return null
-  }
-  if (!name || !description || !size || !absoluteImage || !Number.isFinite(price) || price <= 0 || currency !== 'SGD' || !isSafeProductUrl(absoluteImage)) return null
-
-  const seller = typeof offer.seller === 'string' ? offer.seller : offer.seller?.name
-  return {
-    name: name.slice(0, 160),
-    description: description.slice(0, 1000),
-    sizeDetails: size.slice(0, 200),
-    price: Math.round(price * 100) / 100,
-    currency,
-    imageUrl: absoluteImage,
-    productUrl: pageUrl,
-    sourceName: String(seller || new URL(pageUrl).hostname).slice(0, 160),
-    availability: String(offer.availability || '').split('/').pop().slice(0, 120),
-  }
-}
-
-async function readProductPage(url) {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 6000)
-  try {
-    const response = await fetch(url, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: { 'User-Agent': 'CraftMate/1.0 product detail lookup' },
-    })
-    if (!response.ok) return null
-    const html = await response.text()
-    if (html.length > 2_000_000) return null
-    const finalUrl = response.url
-    if (!isSafeProductUrl(finalUrl)) return null
-    return getProductDetails(html, finalUrl)
-  } catch {
-    return null
-  } finally {
-    clearTimeout(timeout)
-  }
-}
-
-async function createSourcedPlan(plan, citedUrls) {
+function createCataloguePlan(plan, catalogue) {
+  const seenIds = new Set()
   const materials = []
-  const seenUrls = new Set()
   const candidates = Array.isArray(plan.materials) ? plan.materials.slice(0, 10) : []
+
   for (const item of candidates) {
-    if (!item || typeof item !== 'object') continue
-    const productUrl = String(item.product_url || '').trim()
-    if (!citedUrls.has(productUrl) || !isSafeProductUrl(productUrl) || seenUrls.has(productUrl)) continue
-    seenUrls.add(productUrl)
-    const product = await readProductPage(productUrl)
-    if (!product) continue
-    const quantity = Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1)))
+    const productId = Number(item?.productId)
+    const product = catalogue.find(entry => entry.id === productId)
+    if (!product || seenIds.has(productId)) continue
+    seenIds.add(productId)
     materials.push({
       ...product,
-      id: `sourced-${materials.length + 1}`,
-      quantity,
+      quantity: Math.max(1, Math.min(20, Math.floor(Number(item.quantity) || 1))),
       reason: String(item.reason || 'Recommended for this craft.').slice(0, 300),
-      catalogueStatus: 'new',
-      tags: Array.isArray(item.tags) ? item.tags.map(tag => String(tag).slice(0, 40)).slice(0, 8) : [],
     })
   }
+
   return {
-    title: String(plan.title || 'Your craft idea'),
-    description: String(plan.description || 'A craft plan based on your request.'),
-    steps: Array.isArray(plan.steps) ? plan.steps.slice(0, 5).map(String) : [],
+    title: String(plan.title || 'Your craft idea').slice(0, 160),
+    description: String(plan.description || 'A craft plan based on your request.').slice(0, 1000),
+    steps: Array.isArray(plan.steps) ? plan.steps.slice(0, 5).map(step => String(step).slice(0, 300)) : [],
     materials,
-    message: materials.length ? '' : 'No matching product listings with a photo, size, description, and SGD price were found. Try adjusting your request.',
+    message: materials.length ? '' : 'No matching materials were found in the catalogue. Try changing the craft idea or filters.',
   }
 }
 
@@ -280,34 +170,58 @@ app.post('/api/agent/recommend', async (request, response) => {
     return response.status(503).json({ message: 'Add your Gemini API key to the .env file, then restart the AI server.' })
   }
 
+  let catalogue
+  try {
+    catalogue = await getAllProducts()
+  } catch (error) {
+    handleRouteError(response, error, 'The materials catalogue could not be loaded. Check the database connection.')
+    return
+  }
+  if (!catalogue.length) {
+    return response.json({
+      title: 'Your craft idea',
+      description: 'The catalogue does not contain any materials yet.',
+      steps: [],
+      materials: [],
+      message: 'No materials are available in the catalogue yet.',
+    })
+  }
+
   const requestDetails = []
   if (craftIdea) requestDetails.push(`Customer's idea: ${craftIdea}`)
   if (color) requestDetails.push(`Colour: ${color}`)
   if (occasion) requestDetails.push(`Occasion: ${occasion}`)
   if (theme) requestDetails.push(`Theme: ${theme}`)
   const craftRequest = requestDetails.join('. ')
+  const catalogueForPrompt = catalogue.map(product => ({
+    id: product.id,
+    name: product.name,
+    description: product.description,
+    sizeDetails: product.sizeDetails,
+    tags: product.tags,
+    price: product.price,
+    currency: product.currency,
+  }))
 
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
     const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
     const prompt = [
-      'You are CraftMate, helping a customer find real craft products for a finished project.',
+      'You are CraftMate, helping a customer plan a handmade project using the supplied product catalogue.',
       'Customer brief: ' + craftRequest,
-      'Search the live web for specific product listing pages from Singapore sellers that match the customer brief and together can be used to make the requested finished item.',
-      'The selected colour, occasion, theme, and any text are important relevance criteria. Keep suggested products visibly and practically relevant to all supplied criteria. Do not substitute a different colour or occasion.',
-      'Create one short project title, a brief explanation, and practical steps based on products you actually found. Suggest up to 8 distinct products. Each product_url must be a real product detail page found by Google Search, not a category page, article, or invented URL.',
-      'Do not invent product names, prices, sizes, descriptions, images, sellers, or URLs. The application will retrieve those details from each cited product page and will omit any page without a real photo, size/specification, description, and price in SGD.',
-      'Return one valid JSON object only, with this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"product_url":"https://...","quantity":1,"reason":"Why this real listing is useful","tags":["..." ]}]}.',
-      'Use only product URLs supported by Google Search citations in your response. Return fewer products rather than filling the list with weak or unrelated matches.',
+      'Use only products from the catalogue JSON below. Never create a product, product ID, price, or other product detail that is not present in the catalogue.',
+      'Choose only materials that are useful for making the requested craft. Follow the selected colour, occasion, and theme where the catalogue supports them. If no products fit, return an empty materials array.',
+      'Return one valid JSON object only with this shape: {"title":"...","description":"...","steps":["..."],"materials":[{"productId":1,"quantity":1,"reason":"Why this catalogue material is useful"}]}.',
+      'Use each product ID at most once, return up to 8 materials, and choose quantities from 1 to 20.',
+      'Product catalogue JSON: ' + JSON.stringify(catalogueForPrompt),
     ].join('\n')
     const interaction = await ai.interactions.create({
       model,
       store: false,
       input: [{ type: 'user_input', content: [{ type: 'text', text: prompt }] }],
-      tools: [{ type: 'google_search' }],
     })
     const plan = readJsonOutput(interaction?.output_text)
-    response.json(await createSourcedPlan(plan, getCitedUrls(interaction)))
+    response.json(createCataloguePlan(plan, catalogue))
   } catch (error) {
     console.error('CraftMate agent request failed:', error.message)
     response.status(502).json({ message: 'The AI agent could not create a materials plan. Please try again.' })
